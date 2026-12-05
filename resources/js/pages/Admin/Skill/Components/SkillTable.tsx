@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button';
-import { Slider } from '@/components/ui/slider';
+import { Progress } from '@/components/ui/progress';
 import {
     Table,
     TableBody,
@@ -78,11 +78,13 @@ export default function SkillTable({ skills }) {
                     <TableHead className="w-1">
                         <input type="checkbox" />
                     </TableHead>
-                    <TableHead className="w-1">No</TableHead>
-                    <TableHead className="">Skill Name</TableHead>
-                    <TableHead className="">Category</TableHead>
-                    <TableHead className="w-1">Level</TableHead>
-                    <TableHead className="w-1 text-center">Action</TableHead>
+                    <TableHead className="w-1 font-bold">No</TableHead>
+                    <TableHead className="font-bold">Skill Name</TableHead>
+                    <TableHead className="font-bold">Category</TableHead>
+                    <TableHead className="w-1 font-bold">Level</TableHead>
+                    <TableHead className="w-1 text-center font-bold">
+                        Action
+                    </TableHead>
                 </TableRow>
             </TableHeader>
             <TableBody>
@@ -107,20 +109,15 @@ export default function SkillTable({ skills }) {
                                 </div>
                             </div>
                             <div className="w-50">
-                                <Slider
-                                    value={[skill.percentage]}
-                                    max={100}
-                                    step={1}
-                                    className="mx-auto w-full max-w-xs"
-                                />
+                                <Progress value={skill.percentage} />
                             </div>
                         </TableCell>
                         <TableCell>
-                            <Button variant="destructive">
-                                <Trash2 />
-                            </Button>
                             <Button variant="alert">
                                 <PencilLine />
+                            </Button>
+                            <Button variant="destructive">
+                                <Trash2 />
                             </Button>
                         </TableCell>
                     </TableRow>

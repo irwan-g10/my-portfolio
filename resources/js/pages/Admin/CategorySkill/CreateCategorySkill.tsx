@@ -1,8 +1,8 @@
-import Card from '@/components/ui/costumCard';
-import Button from '@/components/ui/CustomButton';
-import Input from '@/components/ui/Input';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import CustomInput from '@/components/ui/custom-input';
+import AdminLayout from '@/layouts/admin-layout';
 import { useForm } from '@inertiajs/react';
-import AdminLayout from '../AdminLayout';
 
 export default function CreateCategorySkill({ categorySkill }) {
     const { data, setData, post, put, processing, errors, reset } = useForm({
@@ -31,25 +31,24 @@ export default function CreateCategorySkill({ categorySkill }) {
     return (
         <AdminLayout>
             <Card className="grid gap-2">
-                <form
-                    className="grid gap-2"
-                    onSubmit={handleSumbit}
-                >
-                    <Input
-                        label="Category Name"
-                        placeholder="Enter Category Name"
-                        value={data.category_name}
-                        onChange={(e) =>
-                            setData('category_name', e.target.value)
-                        }
-                    />
-                    <div className="flex justify-end">
-                        <Button
-                            type="submit"
-                            title={'Tambahkan data'}
+                <CardContent>
+                    <form
+                        className="grid gap-2"
+                        onSubmit={handleSumbit}
+                    >
+                        <CustomInput
+                            label="Category Name"
+                            placeholder="Enter Category Name"
+                            // value={data.category_name}
+                            // onChange={(e) =>
+                            //     setData('category_name', e.target.value)
+                            // }
                         />
-                    </div>
-                </form>
+                        <div className="flex justify-end">
+                            <Button type="submit">Tambah Data</Button>
+                        </div>
+                    </form>
+                </CardContent>
             </Card>
         </AdminLayout>
     );

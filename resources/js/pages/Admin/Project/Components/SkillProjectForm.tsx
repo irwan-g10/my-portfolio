@@ -1,4 +1,5 @@
-import Input from '@/components/ui/Input';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Label } from '@/components/ui/label';
 import FormLayout from './FormLayout';
 
 export default function SkillProjectForm({ skills, data, setData }) {
@@ -29,12 +30,10 @@ export default function SkillProjectForm({ skills, data, setData }) {
         >
             <div className="flex flex-wrap justify-start gap-2">
                 {skills?.map((skill, index) => (
-                    <Input
-                        type="checkbox"
-                        label={skill.name}
-                        value={skill.id}
-                        onChange={handleCheckboxChange}
-                    />
+                    <div className="flex gap-2">
+                        <Checkbox />
+                        <Label>{skill.skill_name}</Label>
+                    </div>
                 ))}
             </div>
         </FormLayout>

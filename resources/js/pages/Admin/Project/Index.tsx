@@ -1,6 +1,6 @@
+import AdminLayout from '@/layouts/admin-layout';
 import { useState } from 'react';
 import StatisticCard from '../../../components/StatisticCard';
-import AdminLayout from '../AdminLayout';
 import ProjectContent from './Components/ProjectContent';
 import StatusProjectContent from './Components/StatusProjectContent';
 import TechStackContent from './Components/TechStackContent';

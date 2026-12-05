@@ -1,5 +1,6 @@
 import { Card, CardContent } from '@/components/ui/card';
 import CostumDropdown from '@/components/ui/costum-dropdown';
+import CostumSelect from '@/components/ui/costum-select';
 import CustomInput from '@/components/ui/custom-input';
 import Button from '@/components/ui/CustomButton';
 import WakeSlider from '@/components/WakeSlider';
@@ -192,7 +193,7 @@ export default function Create({ category, level }) {
                                         label="Type"
                                     />
                                 </div> */}
-                                <CostumDropdown label="Type" />
+                                <CostumSelect label="Icon Type" />
                                 <CustomInput label="Icon Name" />
                                 {/* <Input
                                 label="Source"

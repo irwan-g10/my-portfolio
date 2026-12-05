@@ -30,7 +30,7 @@ export default function ThumbnailProjectForm({ data, setData }) {
             addForm={false}
         >
             <div className="flex flex-col gap-5">
-                <label className="relative flex h-50 items-center justify-center overflow-hidden rounded-xl bg-slate-950 outline-slate-600 outline-dashed">
+                <label className="relative flex h-50 items-center justify-center overflow-hidden rounded-xl outline-slate-600 outline-dashed">
                     <input
                         type="file"
                         onChange={handleFileChange}

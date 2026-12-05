@@ -1,5 +1,5 @@
+import AdminLayout from '@/layouts/admin-layout';
 import { useForm } from '@inertiajs/react';
-import AdminLayout from '../AdminLayout';
 import FeatureProjectForm from './Components/FeatureProjectForm';
 import FooterProjectForm from './Components/FooterProjectForm';
 import GaleryProjectForm from './Components/GaleryProjectForm';
@@ -48,6 +48,7 @@ export default function Create({ skills, statusProject, techStack }) {
                             data={data}
                             setData={setData}
                         />
+
                         <TechStackProjectForm
                             techStack={techStack}
                             data={data}
@@ -68,6 +69,7 @@ export default function Create({ skills, statusProject, techStack }) {
                             data={data}
                             setData={setData}
                         />
+
                         <GaleryProjectForm
                             data={data}
                             setData={setData}

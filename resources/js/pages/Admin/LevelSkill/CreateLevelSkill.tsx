@@ -1,8 +1,8 @@
-import Card from '@/components/ui/costumCard';
-import Button from '@/components/ui/CustomButton';
-import Input from '@/components/ui/Input';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import CustomInput from '@/components/ui/custom-input';
+import AdminLayout from '@/layouts/admin-layout';
 import { useForm } from '@inertiajs/react';
-import AdminLayout from '../AdminLayout';
 
 export default function CreateLevelSkill({ levelSkill }) {
     const { data, setData, post, put, processing, errors, reset } = useForm({
@@ -31,23 +31,22 @@ export default function CreateLevelSkill({ levelSkill }) {
     return (
         <AdminLayout>
             <Card className="grid gap-2">
-                <form
-                    className="grid gap-2"
-                    onSubmit={handleSumbit}
-                >
-                    <Input
-                        label="Level Name"
-                        placeholder="Enter Level Name"
-                        value={data.name}
-                        onChange={(e) => setData('name', e.target.value)}
-                    />
-                    <div className="flex justify-end">
-                        <Button
-                            type="submit"
-                            title={'Tambahkan data'}
+                <CardContent>
+                    <form
+                        className="grid gap-2"
+                        onSubmit={handleSumbit}
+                    >
+                        <CustomInput
+                            label="Level Name"
+                            placeholder="Enter Level Name"
+                            // value={data.name}
+                            // onChange={(e) => setData('name', e.target.value)}
                         />
-                    </div>
-                </form>
+                        <div className="flex justify-end">
+                            <Button type="submit">Tambah data </Button>
+                        </div>
+                    </form>
+                </CardContent>
             </Card>
         </AdminLayout>
     );

@@ -2,7 +2,6 @@ import TableFooter from '@/components/Common/Admin/TableFooter';
 import TableHeader from '@/components/Common/Admin/TableHeader';
 import Pagination from '@/components/costum-pagination';
 import Card from '@/components/ui/costumCard';
-import Dropdown from '@/components/ui/Dropdown';
 import ProjectTableContent from './ProjectTableContent';
 
 export default function ProjectContent({ projects }) {
@@ -13,10 +12,7 @@ export default function ProjectContent({ projects }) {
                 title={'Project'}
             />
             <ProjectTableContent data={projects.data} />
-            <TableFooter>
-                <Dropdown label={'Tech Stack'} />
-                <Dropdown label={'Status'} />
-            </TableFooter>
+            <TableFooter />
             <Pagination data={projects} />
         </Card>
     );
