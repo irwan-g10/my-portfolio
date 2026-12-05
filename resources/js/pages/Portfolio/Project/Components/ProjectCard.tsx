@@ -1,4 +1,4 @@
-import Card from '@/components/ui/Card';
+import Card from '@/components/ui/costumCard';
 import Badge from '../../../../components/ui/Badge';
 
 export default function ProjectCard({ onClick }) {

@@ -1,7 +1,7 @@
 import TableFooter from '@/components/Common/Admin/TableFooter';
 import TableHeader from '@/components/Common/Admin/TableHeader';
-import Pagination from '@/components/Pagination';
-import Card from '@/components/ui/Card';
+import Pagination from '@/components/costum-pagination';
+import Card from '@/components/ui/costumCard';
 import Dropdown from '@/components/ui/Dropdown';
 import ProjectTableContent from './ProjectTableContent';
 

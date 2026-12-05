@@ -1,5 +1,5 @@
-import Button from '@/components/ui/Button';
-import Card from '@/components/ui/Card';
+import Card from '@/components/ui/costumCard';
+import Button from '@/components/ui/CustomButton';
 import GithubContributions from '@/pages/Portfolio/About/Components/GIthubContributions';
 import ImageBadge from './Components/ImageBadge';
 

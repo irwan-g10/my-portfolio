@@ -1,5 +1,5 @@
-import Button from '@/components/ui/Button';
-import Card from '@/components/ui/Card';
+import Card from '@/components/ui/costumCard';
+import Button from '@/components/ui/CustomButton';
 import Dropdown from '@/components/ui/Dropdown';
 import Input from '@/components/ui/Input';
 import { useForm } from '@inertiajs/react';

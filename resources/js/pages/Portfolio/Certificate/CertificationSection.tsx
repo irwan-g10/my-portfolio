@@ -1,4 +1,4 @@
-import Button from '@/components/ui/Button';
+import Button from '@/components/ui/CustomButton';
 import SectionTitle from '@/components/ui/SectionTitle';
 import { useState } from 'react';
 import CertificationCard from './Components/CertificationCard';

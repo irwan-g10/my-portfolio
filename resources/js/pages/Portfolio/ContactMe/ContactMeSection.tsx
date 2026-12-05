@@ -1,4 +1,4 @@
-import Button from '@/components/ui/Button';
+import Button from '@/components/ui/CustomButton';
 import Input from '@/components/ui/Input';
 import SectionTitle from '@/components/ui/SectionTitle';
 import ContactInfo from '@/pages/Portfolio/ContactMe/Components/ContactInfo';

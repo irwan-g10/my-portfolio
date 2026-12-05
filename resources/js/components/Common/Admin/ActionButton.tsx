@@ -1,4 +1,4 @@
-import Button from '@/components/ui/Button';
+import Button from '@/components/ui/CustomButton';
 
 function ActionButton({ handleDelete, href }) {
     return (

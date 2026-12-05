@@ -8,7 +8,7 @@ import {
     CardDescription,
     CardHeader,
     CardTitle,
-} from '@/components/ui/card';
+} from '@/components/ui/costumCard';
 import { home } from '@/routes';
 
 export default function AuthCardLayout({

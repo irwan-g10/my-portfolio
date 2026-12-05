@@ -1,7 +1,7 @@
 import TableFooter from '@/components/Common/Admin/TableFooter';
 import TableHeader from '@/components/Common/Admin/TableHeader';
-import Pagination from '@/components/Pagination';
-import Card from '@/components/ui/Card';
+import Pagination from '@/components/costum-pagination';
+import Card from '@/components/ui/costumCard';
 import axios from 'axios';
 import { useEffect, useState } from 'react';
 import CategorySkillTableContent from './CategorySkillTableContent';

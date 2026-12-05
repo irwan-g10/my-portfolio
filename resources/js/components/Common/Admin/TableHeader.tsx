@@ -1,32 +1,37 @@
-import Button from '@/components/ui/Button';
-import Input from '@/components/ui/Input';
-import CategoryBadge from '../CategoryBadge';
+import { Button } from '@/components/ui/button';
+import {
+    InputGroup,
+    InputGroupAddon,
+    InputGroupInput,
+} from '@/components/ui/input-group';
+import { LayoutGrid, SearchIcon, Table } from 'lucide-react';
 
 export default function TableHeader({ title, addUrl, onClick, setSearching }) {
     return (
         <div className="grid w-full grid-cols-5 items-center gap-2">
             <div className="col-span-2 grid grid-cols-2 gap-2">
-                <CategoryBadge
-                    title={'Table'}
-                    isActive
-                />
-                <CategoryBadge title={'Card'} />
+                <Button className="px-5">
+                    <Table />
+                    <p>Table</p>
+                </Button>
+                <Button
+                    className="px-5"
+                    variant="outline"
+                >
+                    <LayoutGrid />
+                    <p>Grid</p>
+                </Button>
             </div>
             <div className="col-span-2">
-                <Input
-                    icon={<i className="bi bi-search"></i>}
-                    inline
-                    label={'Cari data :'}
-                    placeholder={`FIlter by ${title} name`}
-                    onChange={(e) => setSearching(e.target.value)}
-                />
+                <InputGroup>
+                    <InputGroupInput placeholder="Search..." />
+                    <InputGroupAddon>
+                        <SearchIcon />
+                    </InputGroupAddon>
+                </InputGroup>
             </div>
-            <div className="">
-                <Button
-                    title={`New ${title}`}
-                    icon={<i className="bi bi-plus"></i>}
-                    href={addUrl}
-                />
+            <div className="col-span-1">
+                <Button className="w-full px-5 font-bold">{`New ${title}`}</Button>
             </div>
         </div>
     );

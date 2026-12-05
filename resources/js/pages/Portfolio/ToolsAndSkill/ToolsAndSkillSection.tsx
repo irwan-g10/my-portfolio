@@ -1,5 +1,5 @@
 import CategoryBadge from '@/components/Common/CategoryBadge';
-import Card from '@/components/ui/Card';
+import Card from '@/components/ui/costumCard';
 import SectionTitle from '@/components/ui/SectionTitle';
 import { useState } from 'react';
 

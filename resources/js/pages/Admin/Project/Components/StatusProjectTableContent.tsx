@@ -1,4 +1,4 @@
-import Button from '@/components/ui/Button';
+import Button from '@/components/ui/CustomButton';
 import { router } from '@inertiajs/react';
 
 export default function StatusProjectTableContent({ statusProjects }) {

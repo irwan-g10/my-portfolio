@@ -12,7 +12,6 @@ import ProjectSection from '@/pages/Portfolio/Project/ProjectSection';
 import ToolsAndSkillSection from '@/pages/Portfolio/ToolsAndSkill/ToolsAndSkillSection';
 import { SharedData } from '@/types';
 import { Head, usePage } from '@inertiajs/react';
-import ContactMeSection from './ContactMe/ContactMeSection';
 
 export default function PortfolioLayout() {
     const { theme, toggleTheme } = useTheme();
@@ -37,7 +36,7 @@ export default function PortfolioLayout() {
                         <CertificationSection />
                         <ProjectSection />
                         <JourneySection />
-                        <ContactMeSection />
+                        {/* <ContactMeSection /> */}
                     </main>
                     <ScrollToTop />
                     <Footer />

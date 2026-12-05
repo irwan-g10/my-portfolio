@@ -1,4 +1,4 @@
-import Button from '@/components/ui/Button';
+import Button from '@/components/ui/CustomButton';
 import AdminLayout from '../AdminLayout';
 
 export default function Journey() {
