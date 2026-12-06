@@ -1,5 +1,5 @@
 import Card from '@/components/ui/costumCard';
-import Badge from '../../../../components/ui/Badge';
+import Badge from '../../../../components/ui/costumBadge';
 
 export default function ProjectCard({ onClick }) {
     return (

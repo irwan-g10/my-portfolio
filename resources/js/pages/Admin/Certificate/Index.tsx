@@ -1,15 +1,21 @@
-import Button from '@/components/ui/CustomButton';
-import AdminLayout from '../AdminLayout';
+import StatisticCard from '@/components/StatisticCard';
+import AdminLayout from '@/layouts/admin-layout';
+import CertificateContent from './Components/certificate-content';
 
 interface Certificate {}
 
 export default function Certificate() {
     return (
         <AdminLayout title="Certificate">
-            <Button
-                title={'tambah'}
-                href="/certificates/create"
-            />
+            <div className="space-y-4">
+                <StatisticCard
+                    key={'certificate'}
+                    title={'Certificate'}
+                    total={'20'}
+                    active
+                />
+                <CertificateContent />
+            </div>
         </AdminLayout>
     );
 }

@@ -1,4 +1,4 @@
-import Badge from '@/components/ui/Badge';
+import Badge from '@/components/ui/costumBadge';
 import Card from '@/components/ui/costumCard';
 import Button from '@/components/ui/CustomButton';
 

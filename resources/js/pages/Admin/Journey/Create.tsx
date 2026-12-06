@@ -1,8 +1,8 @@
-import AdminLayout from '../AdminLayout';
+import AdminLayout from '@/layouts/admin-layout';
 import FormLayout from '../Project/Components/FormLayout';
+import GaleryProjectForm from '../Project/Components/GaleryProjectForm';
 import SkillProjectForm from '../Project/Components/SkillProjectForm';
 import TechStackProjectForm from '../Project/Components/TechStackProjectForm';
-import ThumbnailProjectForm from '../Project/Components/ThumbnailProjectForm';
 import MainJourneyForm from './Components/MainJourneyForm';
 
 export default function Create() {
@@ -19,14 +19,15 @@ export default function Create() {
                 <div className="flex gap-2">
                     <div className="grid flex-10 gap-2">
                         <MainJourneyForm />
-                        <ThumbnailProjectForm />
+                        <GaleryProjectForm data={[]} />
                     </div>
                     <div className="grid flex-7 gap-2">
                         <FormLayout
                             title="Apa yang telah dikerjakan"
-                            data={workflows}
+                            // data={workflows}
+                            addForm
                         ></FormLayout>
-                        <TechStackProjectForm />
+                        <TechStackProjectForm data={[]} />
                         <SkillProjectForm />
                     </div>
                 </div>

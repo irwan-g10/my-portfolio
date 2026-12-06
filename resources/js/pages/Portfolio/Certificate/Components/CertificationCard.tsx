@@ -1,4 +1,4 @@
-import Badge from '@/components/ui/Badge';
+import Badge from '@/components/ui/costumBadge';
 import Button from '@/components/ui/CustomButton';
 
 export default function CertificationCard() {

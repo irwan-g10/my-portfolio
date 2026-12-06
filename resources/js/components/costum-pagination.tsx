@@ -26,7 +26,7 @@ export default function CostumPagination({ data }) {
                             <PaginationPrevious href={data.prev_page_url} />
                         </PaginationItem>
                         {data.links.slice(1, -1).map((link, idx) => (
-                            <PaginationItem>
+                            <PaginationItem key={idx}>
                                 <PaginationLink isActive={link.active}>
                                     {link.page}
                                 </PaginationLink>

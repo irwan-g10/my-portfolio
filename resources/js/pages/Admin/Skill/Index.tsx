@@ -2,6 +2,8 @@ import StatisticCard from '@/components/StatisticCard';
 import AdminLayout from '@/layouts/admin-layout';
 import { useForm } from '@inertiajs/react';
 import { useState } from 'react';
+import CategorySkillContent from './Components/CategorySkillContent';
+import LevelSkillContent from './Components/LevelSkillContent';
 import SkillContent from './Components/SkillContent';
 
 export default function IndexSkill({ skills, category, level }) {
@@ -10,6 +12,7 @@ export default function IndexSkill({ skills, category, level }) {
         category: '',
     });
 
+    console.log(category);
     const [dataActive, setDataActive] = useState('Skill');
     // const statistic = [
     //     {
@@ -25,41 +28,49 @@ export default function IndexSkill({ skills, category, level }) {
     //         total: level.total,
     //     },
     // ];
-    // let content;
+    let content;
 
-    // if (dataActive === 'Skill') {
-    //     content = <SkillContent skills={skills} />;
-    // } else if (dataActive === 'Category') {
-    //     content = <CategorySkillContent categorySkills={category} />;
-    //     // console.log(dataCategory);
-    // } else if (dataActive === 'Level') {
-    //     content = <LevelSkillContent levelSkills={level} />;
-    // }
+    if (dataActive === 'Skill') {
+        content = <SkillContent skills={skills} />;
+    } else if (dataActive === 'Category') {
+        content = <CategorySkillContent category={category} />;
+        // console.log(dataCategory);
+    } else if (dataActive === 'Level') {
+        content = <LevelSkillContent level={level} />;
+    }
 
     return (
         <AdminLayout title="Skill">
             <div className="grid gap-5">
-                <div className="grid grid-cols-3 gap-2">
+                <div className="flex items-end gap-4">
                     {/* {statistic.map((stat) => ( */}
+
                     <StatisticCard
                         key={'Skill'}
                         title={'Skill'}
                         total={skills.total}
+                        onClick={() => setDataActive('Skill')}
+                        active={dataActive === 'Skill'}
                     />
                     <StatisticCard
-                        key={'Skill'}
-                        title={'Skill'}
+                        key={'Category'}
+                        title={'Category'}
                         total={skills.total}
+                        onClick={() => setDataActive('Category')}
+                        active={dataActive === 'Category'}
                     />
                     <StatisticCard
-                        key={'Skill'}
-                        title={'Skill'}
+                        key={'Level'}
+                        title={'Level'}
                         total={skills.total}
+                        onClick={() => setDataActive('Level')}
+                        active={dataActive === 'Level'}
                     />
+
                     {/* ))} */}
                 </div>
 
-                <SkillContent skills={skills} />
+                {content}
             </div>
         </AdminLayout>
     );
