@@ -106,6 +106,18 @@ class SkillController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $skill = Skill::findOrFail($id);
+
+        DB::transaction(function () use ($skill) {
+            $iconId = $skill->icon_id;
+
+            $skill->delete();
+
+            if ($iconId) {
+                Icon::where('id', $iconId)->delete();
+            }
+
+            return redirect()->route('skills.index')->with('sucess', 'Skill Berhasil dihapus');
+        });
     }
 }

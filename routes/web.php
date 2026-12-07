@@ -30,7 +30,7 @@ Route::get('/example', [ExampleController::class, 'index'])->name('example');
 //         return Inertia::render('Admin/AdminLayout');
 //     })->name('dashboard');
 // });
-// Route::middleware(['auth', 'verified']) ->group(function() {
+// Route::middleware(['auth', 'verified']) ->group(function() { 
 Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
 // Route::get('/admin/project',[AdminController::class, 'index'])->name('projects.index');
 // Route::get('/admin/project/add',[AdminController::class, 'addProject'])->name('addProject');
@@ -39,6 +39,7 @@ Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard
 Route::get('/skills', [SkillController::class, 'index'])->name('skills.index');
 Route::get('/skills/create', [SkillController::class, 'create'])->name('skills.create');
 Route::post('/api/skills', [SkillController::class, 'store'])->name('skills.store');
+Route::delete('/api/skills/{id}', [SkillController::class, 'destroy'])->name('skills.destroy');
 
 Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
 Route::post('/projects', [ProjectController::class, 'store'])->name('projects.store');
