@@ -16,11 +16,9 @@ class CategorySkillController extends Controller
     public function index(Request $request)
     {
 
-        return $this->handleGetAllAPiRequests(
-            model: CategorySkill::class,
-            searchCol: 'category_name',
-            request: $request
-        );
+        return Inertia::render('Admin/CategorySkill/index', [
+            'category' => CategorySkill::paginate(5),
+        ]);
     }
 
     /**

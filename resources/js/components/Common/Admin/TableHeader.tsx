@@ -4,6 +4,7 @@ import {
     InputGroupAddon,
     InputGroupInput,
 } from '@/components/ui/input-group';
+import { Link } from '@inertiajs/react';
 import { LayoutGrid, SearchIcon, Table } from 'lucide-react';
 
 export default function TableHeader({ title, addUrl, onClick, setSearching }) {
@@ -31,7 +32,9 @@ export default function TableHeader({ title, addUrl, onClick, setSearching }) {
                 </InputGroup>
             </div>
             <div className="col-span-1">
-                <Button className="w-full px-5 font-bold">{`New ${title}`}</Button>
+                <Button className="w-full px-5 font-bold">
+                    <Link href={addUrl}>{`New ${title}`}</Link>
+                </Button>
             </div>
         </div>
     );

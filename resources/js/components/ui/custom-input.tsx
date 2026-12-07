@@ -1,4 +1,5 @@
-import { Input } from './Input';
+import { ReactNode } from 'react';
+import { InputGroup, InputGroupAddon, InputGroupInput } from './input-group';
 import { Label } from './label';
 
 interface CustomInputProps {
@@ -6,6 +7,7 @@ interface CustomInputProps {
     placeholder?: string;
     value?: string;
     name?: string;
+    icon?: ReactNode;
     inline?: boolean;
 }
 
@@ -14,7 +16,9 @@ export default function CustomInput({
     placeholder,
     value,
     name,
+    icon,
     inline = false,
+    onChange,
 }: CustomInputProps) {
     return (
         <div className={`flex gap-2 ${!inline && 'flex-col'}`}>
@@ -24,12 +28,21 @@ export default function CustomInput({
             >
                 {label}
             </Label>
-            <Input
+            <InputGroup>
+                <InputGroupInput
+                    placeholder={`Please input ${label}s`}
+                    id={name}
+                    value={value}
+                    onChange={onChange}
+                />
+                <InputGroupAddon>{icon}</InputGroupAddon>
+            </InputGroup>
+            {/* <Input
                 id={name}
                 name={name}
                 placeholder={placeholder}
                 value={value}
-            />
+            /> */}
         </div>
     );
 }

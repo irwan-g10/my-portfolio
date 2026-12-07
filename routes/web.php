@@ -36,6 +36,10 @@ Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard
 // Route::get('/admin/project/add',[AdminController::class, 'addProject'])->name('addProject');
 // });
 
+Route::get('/skills', [SkillController::class, 'index'])->name('skills.index');
+Route::get('/skills/create', [SkillController::class, 'create'])->name('skills.create');
+Route::post('/api/skills', [SkillController::class, 'store'])->name('skills.store');
+
 Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
 Route::post('/projects', [ProjectController::class, 'store'])->name('projects.store');
 Route::get('/projects/create', [ProjectController::class, 'create'])->name('projects.create');
@@ -46,15 +50,12 @@ route::get('/journey/create', [JourneyController::class, 'create'])->name('journ
 Route::get('/certificates', [CertificateController::class, 'index'])->name('certificates.index');
 Route::get('/certificates/create', [CertificateController::class, 'create'])->name('certificates.create');
 
-Route::get('/skills', [SkillController::class, 'index'])->name('skills.index');
-Route::post('/api/skills', [SkillController::class, 'store'])->name('skills.store');
-Route::get('/skills/create', [SkillController::class, 'create'])->name('skills.create');
 
 Route::get('/category-skills', [CategorySkillController::class, 'index'])->name('category-skills.index');
 Route::get('/category-skills/create', [CategorySkillController::class, 'create'])->name('category-skills.create');
 
 
-Route::get('/api/level-skills', [LevelSkillController::class, 'index'])->name('level-skills.index');
+Route::get('/level-skills', [LevelSkillController::class, 'index'])->name('level-skills.index');
 Route::get('/level-skills/create', [LevelSkillController::class, 'create'])->name('level-skills.create');
 Route::post('/api/level-skills', [LevelSkillController::class, 'store'])->name('level-skills.store');
 

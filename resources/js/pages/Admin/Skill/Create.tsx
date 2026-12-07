@@ -1,20 +1,24 @@
 import { Card, CardContent } from '@/components/ui/card';
-import CostumDropdown from '@/components/ui/costum-dropdown';
-import CostumSelect from '@/components/ui/costum-select';
 import CustomInput from '@/components/ui/custom-input';
 import Button from '@/components/ui/CustomButton';
+import { Label } from '@/components/ui/label';
+import {
+    NativeSelect,
+    NativeSelectOption,
+} from '@/components/ui/native-select';
 import WakeSlider from '@/components/WakeSlider';
 import AdminLayout from '@/layouts/admin-layout';
 import { useForm } from '@inertiajs/react';
+import { Award } from 'lucide-react';
 
 export default function Create({ category, level }) {
     const { data, setData, post, put, processing, errors, reset } = useForm({
-        name: '',
-        category: '',
-        level: '',
+        skill_name: '',
+        category_id: '',
+        level_id: '',
         percentage: 0,
-        iconSource: '',
-        iconType: '',
+        icon_source: '',
+        icon_type: '',
     });
 
     const handlePercentageChange = (value) => {
@@ -32,29 +36,19 @@ export default function Create({ category, level }) {
             const upperLimit = rangeSize * (i + 1);
 
             if (val <= upperLimit) {
-                matchedLevel = level[i].name;
+                matchedLevel = level[i].id;
+                // console.log(matchedLevel);
                 break;
             }
         }
 
         setData('percentage', val);
-        setData('level', matchedLevel);
-        // if (val > 75) {
-        //     setData('level', 'Expert');
-        // } else if (val > 45) {
-        //     setData('level', 'Advance');
-        // } else if (val > 20) {
-        //     setData('level', 'Intermediate');
-        // } else {
-        //     setData('level', 'Beginner');
-        // }
-        // setData('percentage', val);
-        // alert(val);
+        setData('level_id', matchedLevel.toString());
     };
     const handleSumbit = (e) => {
         e.preventDefault();
 
-        console.log(category);
+        console.log(data);
         // if (isUpdate) {
         //     put(`/api/tech-stacks/${techStack.id}`, {
         //         onSuccess: () => reset(),
@@ -63,12 +57,12 @@ export default function Create({ category, level }) {
         //         },
         //     });
         // } else {
-        // post('/api/skills', {
-        //     onSuccess: () => reset(),
-        //     onError: (errors) => {
-        //         console.log(errors);
-        //     },
-        // });
+        post('/api/skills', {
+            onSuccess: () => reset(),
+            onError: (errors) => {
+                console.log(errors);
+            },
+        });
         // }
     };
     return (
@@ -79,12 +73,38 @@ export default function Create({ category, level }) {
             >
                 <Card>
                     <CardContent className="space-y-5">
-                        <CustomInput
-                            label="Skill Name"
-                            placeholder="EnterSkillName "
-                        />
-
-                        <CostumDropdown label="Category" />
+                        <div className="grid grid-cols-2 gap-5">
+                            <CustomInput
+                                label="Skill Name"
+                                placeholder="EnterSkillName "
+                                onChange={(e) =>
+                                    setData('skill_name', e.target.value)
+                                }
+                                icon={<Award />}
+                            />
+                            <div className="space-y-2">
+                                <Label className="font-bold whitespace-nowrap">
+                                    Category
+                                </Label>
+                                <NativeSelect
+                                    onChange={(e) =>
+                                        setData('category_id', e.target.value)
+                                    }
+                                >
+                                    <NativeSelectOption value="">
+                                        Select a Category
+                                    </NativeSelectOption>
+                                    {category.map((item, id) => (
+                                        <NativeSelectOption
+                                            value={item.id}
+                                            key={item.id}
+                                        >
+                                            {item.category_name}
+                                        </NativeSelectOption>
+                                    ))}
+                                </NativeSelect>
+                            </div>
+                        </div>
 
                         <div className="">
                             <div className="font-bold whitespace-nowrap">
@@ -114,23 +134,21 @@ export default function Create({ category, level }) {
                                     {level.map((lev, index) => (
                                         <div
                                             className="cursor-pointer"
+                                            key={lev.id}
                                             onClick={() => {
                                                 setData(
                                                     'percentage',
                                                     (100 / level.length) *
                                                         (index + 1),
                                                 );
-                                                setData(
-                                                    'level',
-                                                    lev.level_name,
-                                                );
+                                                setData('level', lev.id);
                                             }}
                                         >
                                             <div
-                                                className={`h-5 rounded-full border-b-[5px] ${data.level === lev.level_name ? 'border-amber-500' : 'border-slate-100'}`}
+                                                className={`h-5 rounded-full border-b-[5px] ${data.level_id === lev.id ? 'border-amber-500' : 'border-slate-100'}`}
                                             ></div>
                                             <div
-                                                className={`text-center text-sm ${data.level === lev.level_name ? 'text-amber-500' : 'text-gray-500'}`}
+                                                className={`text-center text-sm ${data.level_id === lev.id ? 'text-amber-500' : 'text-gray-500'}`}
                                             >
                                                 {lev.level_name}
                                             </div>
@@ -139,70 +157,47 @@ export default function Create({ category, level }) {
                                 </div>
                             </div>
                         </div>
-
-                        {/* <Dropdown
-                            name="category"
-                            value={data.category}
-                            label={'Category'}
-                            onChange={(e) =>
-                                setData('category', e.target.value)
-                            }
-                            options={category.map((item) => ({
-                                label: item.category_name,
-                                value: item.id,
-                            }))}
-                        /> */}
                     </CardContent>
                 </Card>
 
                 <Card>
-                    <CardContent className="grid grid-cols-2">
-                        <div className="flex flex-col items-center justify-between rounded-sm p-2">
-                            <div className="w-full text-start">Icon</div>
-                            <i className="devicon-react-original text-6xl"></i>
-                            <div>{data.name && `react-${data.name}`}</div>
+                    <CardContent className="flex gap-5">
+                        <div className="flex flex-col items-center justify-center rounded-sm p-2">
+                            {data.icon_source && (
+                                <img
+                                    src={data.icon_source}
+                                    alt="Icon "
+                                    className="h-20 w-20"
+                                />
+                            )}
                         </div>
-                        <div className="gap-2">
-                            <div className="hidden">
-                                {/* <Input
-                                type="text"
-                                label="Icon"
-                                placeholder="Enter Icon"
-                                // value={data.title}
-                                disabled
-                            />
-                            <Input
-                                label="category"
-                                disabled
-                                // value={data.icon_category}
-                            /> */}
-                            </div>
+                        <div className="flex-1">
                             <div className="space-y-5">
-                                {/* <div className="">
-                                    <Dropdown
-                                        name="icon"
-                                        options={[
-                                            'bootstrap-icons',
-                                            'dev-icons',
-                                            'image',
-                                        ]}
-                                        // value={data.icon_type}
+                                <div className="bg= space-y-2">
+                                    <Label className="font-bold whitespace-nowrap">
+                                        Icon Type
+                                    </Label>
+                                    <NativeSelect
                                         onChange={(e) =>
-                                            setData('iconType', e.target.value)
+                                            setData('icon_type', e.target.value)
                                         }
-                                        label="Type"
-                                    />
-                                </div> */}
-                                <CostumSelect label="Icon Type" />
-                                <CustomInput label="Icon Name" />
-                                {/* <Input
-                                label="Source"
-                                onChange={(e) =>
-                                    setData('iconSource', e.target.value)
-                                }
-                                value={data.iconSource}
-                                placeholder="Enter Source"
-                            /> */}
+                                    >
+                                        <NativeSelectOption value="">
+                                            Select a Icon Type
+                                        </NativeSelectOption>
+
+                                        <NativeSelectOption value="dev-icon">
+                                            Dev Icon
+                                        </NativeSelectOption>
+                                    </NativeSelect>
+                                </div>
+                                <CustomInput
+                                    label="Icon Source"
+                                    value={data.icon_source}
+                                    onChange={(e) =>
+                                        setData('icon_source', e.target.value)
+                                    }
+                                />
                             </div>
                         </div>
                     </CardContent>

@@ -13,12 +13,14 @@ class LevelSkillController extends Controller
      */
     public function index(Request $request)
     {
-        // return Inertia::render('Admin/LevelSkill/LevelSkill');
-        return $this->handleGetAllAPiRequests(
-            model: LevelSkill::class,
-            searchCol: 'level_name',
-            request: $request
-        );
+        return Inertia::render('Admin/LevelSkill/index', [
+            'level' => LevelSkill::paginate(5),
+        ]);
+        // return $this->handleGetAllAPiRequests(
+        //     model: LevelSkill::class,
+        //     searchCol: 'level_name',
+        //     request: $request
+        // );
     }
 
     /**

@@ -1,20 +1,21 @@
 import StatisticCard from '@/components/StatisticCard';
-import AdminLayout from '../AdminLayout';
+import AdminLayout from '@/layouts/admin-layout';
 import CategorySkillContent from '../Skill/Components/CategorySkillContent';
 
-function CategorySkill({ categorySkills }) {
-    console.log(categorySkills);
+function CategoryIndex({ category }) {
+    // console.log(categorySkills);
     return (
         <AdminLayout title="Category Skills">
             <div className="grid gap-5">
                 <StatisticCard
                     title="Category Skill"
                     total="10"
+                    active
                 />
-                <CategorySkillContent categorySkills={categorySkills} />
+                <CategorySkillContent category={category} />
             </div>
         </AdminLayout>
     );
 }
 
-export default CategorySkill;
+export default CategoryIndex;

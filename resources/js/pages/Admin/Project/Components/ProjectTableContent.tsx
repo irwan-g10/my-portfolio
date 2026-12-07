@@ -13,7 +13,7 @@ export default function ProjectTableContent({ data }) {
     // data.map((i) => console.log(i.skills));
     console.log(data);
     return (
-        <Table className="w-250">
+        <Table className="w-">
             <TableHeader>
                 <TableRow>
                     <TableHead className="sticky left-0 z-10 w-10 bg-background">
