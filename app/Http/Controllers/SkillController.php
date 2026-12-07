@@ -19,7 +19,7 @@ class SkillController extends Controller
     public function index()
     {
         return Inertia::render('Admin/Skill/Index', [
-            'skills' => Skill::with(['icon', 'category', 'level'])->paginate(5)
+            'skills' => Skill::with(['icon', 'category', 'level'])->latest()->paginate(5)
         ]);
     }
 
@@ -42,39 +42,39 @@ class SkillController extends Controller
     {
         $validate = $request->validate([
             'skill_name' => 'required|string|max:255',
-            'category_id' => 'nullable|string|max:255',
-            'level_id' => 'nullable|string|min:0|max:100',
+            'category_id' => 'nullable|exists:category_skills,id',
+            'level_id' => 'nullable|exists:level_skills,id',
             'percentage' => 'nullable|integer|max:255',
             'icon_source' => 'nullable|string|max:255',
             'icon_type' => 'nullable|string|max:255',
         ]);
 
-        dd($validate);
-        // DB::transaction(function () use ($validate) {
-        //     $iconId = null;
+        // dd($validate);
+        DB::transaction(function () use ($validate) {
+            $iconId = null;
 
-        //     if (!empty($validate['iconType'] && !empty($validate['iconSource']))) {
+            if (!empty($validate['icon_type'] && !empty($validate['icon_source']))) {
 
-        //         $icon = Icon::create([
-        //             'name' => "skill-{$validate['name']}",
-        //             'category' => "Skill",
-        //             'type' => $validate['iconType'],
-        //             'source' => $validate['iconSource'],
-        //         ]);
+                $icon = Icon::create([
+                    'icon_name' => "skill-{$validate['skill_name']}",
+                    'category' => "Skill",
+                    'type' => $validate['icon_type'],
+                    'source' => $validate['icon_source'],
+                ]);
 
-        //         $iconId = $icon->id;
-        //     };
+                $iconId = $icon->id;
+            };
 
-        //     Skill::create([
-        //         'name' => $validate['name'],
-        //         'category' => $validate['category'],
-        //         'level' => $validate['level'],
-        //         'percentage' => $validate['percentage'],
-        //         'icon_id' => $iconId,
-        //     ]);
-        // });
+            Skill::create([
+                'skill_name' => $validate['skill_name'],
+                'category_id' => $validate['category_id'],
+                'level_id' => $validate['level_id'],
+                'percentage' => $validate['percentage'],
+                'icon_id' => $iconId,
+            ]);
+        });
 
-        // return redirect()->route('skills.index')->with('success', 'Skill Berhasil ditambahkan');
+        return redirect()->route('skills.index')->with('success', 'Skill Berhasil ditambahkan');
     }
 
     /**

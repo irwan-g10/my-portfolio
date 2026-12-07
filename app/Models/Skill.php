@@ -11,7 +11,7 @@ class Skill extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'category', 'level', 'percentage', 'icon_id'];
+    protected $fillable = ['skill_name', 'category_id', 'level_id', 'percentage', 'icon_id'];
 
     protected $guarded = ['id'];
 
