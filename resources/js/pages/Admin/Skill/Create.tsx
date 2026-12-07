@@ -7,15 +7,16 @@ import AdminLayout from '@/layouts/admin-layout';
 import { useForm } from '@inertiajs/react';
 import { Award } from 'lucide-react';
 
-export default function Create({ category, level }) {
+export default function Create({ category, level, skills }) {
     const { data, setData, post, put, processing, errors, reset } = useForm({
-        skill_name: '',
-        category_id: '',
-        level_id: '',
-        percentage: 0,
-        icon_source: '',
-        icon_type: '',
+        skill_name: skills ? skills.skill_name : '',
+        category_id: skills ? skills.category_id : '',
+        level_id: skills ? skills.level_id : '',
+        percentage: skills ? skills.percentage : 0,
+        icon_source: skills ? skills.icon.source : '',
+        icon_type: skills ? skills.icon.type : '',
     });
+    // console.log(skills.skill_name);
 
     const handlePercentageChange = (value) => {
         const val =
@@ -53,12 +54,12 @@ export default function Create({ category, level }) {
         //         },
         //     });
         // } else {
-        post('/api/skills', {
-            onSuccess: () => reset(),
-            onError: (errors) => {
-                console.log(errors);
-            },
-        });
+        // post('/api/skills', {
+        //     onSuccess: () => reset(),
+        //     onError: (errors) => {
+        //         console.log(errors);
+        //     },
+        // });
         // }
     };
     return (
@@ -73,16 +74,21 @@ export default function Create({ category, level }) {
                             <CustomInput
                                 label="Skill Name"
                                 placeholder="EnterSkillName "
+                                value={data.skill_name}
                                 onChange={(e) =>
                                     setData('skill_name', e.target.value)
                                 }
                                 icon={<Award />}
                             />
                             <CostumSelect
-                                label="Category"
+                                title="Category"
+                                label={
+                                    skills ? skills.category.category_name : ''
+                                }
+                                value={data.category_id}
                                 options={category.map((item) => ({
                                     value: item.id,
-                                    name: item.category_name,
+                                    label: item.category_name,
                                 }))}
                                 onChange={(e) =>
                                     setData('category_id', e.target.value)
@@ -158,11 +164,13 @@ export default function Create({ category, level }) {
                         <div className="flex-1">
                             <div className="space-y-5">
                                 <CostumSelect
-                                    label="Icon Type"
+                                    title="Icon Type"
+                                    value={skills ? skills.icon.id : ''}
+                                    label={skills ? skills.icon.type : ''}
                                     options={[
                                         {
                                             value: 'dev-icon',
-                                            name: 'Dev Icon',
+                                            label: 'Dev Icon',
                                         },
                                     ]}
                                     onChange={(e) =>

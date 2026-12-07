@@ -26,13 +26,16 @@ class SkillController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(?string $skillId = null)
     {
+
+        $skill = $skillId ? Skill::with(['icon', 'category', 'level'])->findOrFail($skillId) : null;
+
         return Inertia::render('Admin/Skill/Create', [
             'category' => CategorySkill::all(),
             'level' => LevelSkill::all(),
+            'skills' => $skill
         ]);
-        //
     }
 
     /**
