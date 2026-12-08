@@ -26,15 +26,14 @@ class SkillController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create(?string $skillId = null)
+    public function create()
     {
 
-        $skill = $skillId ? Skill::with(['icon', 'category', 'level'])->findOrFail($skillId) : null;
+        // $skill = $skillId ? Skill::with(['icon', 'category', 'level'])->findOrFail($skillId) : null;
 
         return Inertia::render('Admin/Skill/Create', [
             'category' => CategorySkill::all(),
             'level' => LevelSkill::all(),
-            'skills' => $skill
         ]);
     }
 
@@ -93,7 +92,12 @@ class SkillController extends Controller
      */
     public function edit(string $id)
     {
-        //
+
+        return Inertia::render('Admin/Skill/edit', [
+            'category' => CategorySkill::all(),
+            'level' => LevelSkill::all(),
+            'skills' => Skill::with(['icon', 'category', 'level'])->findOrFail($id)
+        ]);
     }
 
     /**
@@ -101,7 +105,44 @@ class SkillController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $validate = $request->validate([
+            'skill_name' => 'required|string|max:255',
+            'category_id' => 'nullable|exists:category_skills,id',
+            'level_id' => 'nullable|exists:level_skills,id',
+            'percentage' => 'nullable|integer|max:255',
+            'icon_source' => 'nullable|string|max:255',
+            'icon_type' => 'nullable|string|max:255',
+        ]);
+        DB::transaction(function () use ($validate, $id) {
+            $skill = Skill::with(['icon'])->findOrFail($id);
+            $iconId = $skill->icon_id;
+
+            if (
+                $skill->icon?->source !== $validate['icon_source']
+                ||
+                $skill->icon->type !== $validate['icon_type']
+            ) {
+                $icon = Icon::updateOrCreate(
+                    ['id' => $iconId],
+                    [
+                        'icon_name' => "skill-{$validate['skill_name']}",
+                        'type'      => $validate['icon_type'],
+                        'source'    => $validate['icon_source'],
+                    ]
+                );
+                $iconId = $icon->id;
+            }
+            $skill->update([
+                'skill_name'  => $validate['skill_name'],
+                'category_id' => $validate['category_id'],
+                'level_id'    => $validate['level_id'],
+                'percentage'  => $validate['percentage'],
+                'icon_id'     => $iconId,
+            ]);
+        });
+
+        // dd($validate);
+        return redirect()->route('skills.index')->with('success', 'Skill Berhasil diperbarui');
     }
 
     /**

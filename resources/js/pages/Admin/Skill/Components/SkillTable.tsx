@@ -8,7 +8,7 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
-import { router } from '@inertiajs/react';
+import { Link, router } from '@inertiajs/react';
 import { Award, PencilLine, Trash2 } from 'lucide-react';
 
 export default function SkillTable({ skills }) {
@@ -66,7 +66,9 @@ export default function SkillTable({ skills }) {
                         </TableCell>
                         <TableCell>
                             <Button variant="alert">
-                                <PencilLine />
+                                <Link href={`/skills/edit/${skill.id}`}>
+                                    <PencilLine />
+                                </Link>
                             </Button>
                             <Button
                                 variant="destructive"

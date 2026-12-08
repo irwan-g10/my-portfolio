@@ -38,9 +38,10 @@ Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard
 
 Route::get('/skills', [SkillController::class, 'index'])->name('skills.index');
 Route::get('/skills/create', [SkillController::class, 'create'])->name('skills.create');
-Route::get('/skills/update/{skillId}', [SkillController::class, 'create'])->name('skills.update');
+Route::get('/skills/edit/{id}', [SkillController::class, 'edit'])->name('skills.edit');
 Route::post('/api/skills', [SkillController::class, 'store'])->name('skills.store');
 Route::delete('/api/skills/{id}', [SkillController::class, 'destroy'])->name('skills.destroy');
+Route::put('/api/skills/{id}', [SkillController::class, 'update'])->name('skills.update');
 
 Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
 Route::post('/projects', [ProjectController::class, 'store'])->name('projects.store');

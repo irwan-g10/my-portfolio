@@ -17,7 +17,9 @@ export default function CostumSelect({
                 onChange={onChange}
                 value={value}
             >
-                <NativeSelectOption value="">Select {title}</NativeSelectOption>
+                <NativeSelectOption value="">
+                    {label ? label : `Select ${title}`}
+                </NativeSelectOption>
                 {options.map((item) => (
                     <NativeSelectOption
                         value={item.value}

@@ -9,14 +9,14 @@ import { Award } from 'lucide-react';
 
 export default function Create({ category, level, skills }) {
     const { data, setData, post, put, processing, errors, reset } = useForm({
-        skill_name: skills ? skills.skill_name : '',
-        category_id: skills ? skills.category_id : '',
-        level_id: skills ? skills.level_id : '',
-        percentage: skills ? skills.percentage : 0,
-        icon_source: skills ? skills.icon.source : '',
-        icon_type: skills ? skills.icon.type : '',
+        skill_name: '',
+        category_id: '',
+        level_id: '',
+        percentage: 0,
+        icon_source: '',
+        icon_type: '',
     });
-    // console.log(skills.skill_name);
+    // console.log(skills);
 
     const handlePercentageChange = (value) => {
         const val =
@@ -54,12 +54,12 @@ export default function Create({ category, level, skills }) {
         //         },
         //     });
         // } else {
-        // post('/api/skills', {
-        //     onSuccess: () => reset(),
-        //     onError: (errors) => {
-        //         console.log(errors);
-        //     },
-        // });
+        post('/api/skills', {
+            onSuccess: () => reset(),
+            onError: (errors) => {
+                console.log(errors);
+            },
+        });
         // }
     };
     return (
@@ -82,10 +82,6 @@ export default function Create({ category, level, skills }) {
                             />
                             <CostumSelect
                                 title="Category"
-                                label={
-                                    skills ? skills.category.category_name : ''
-                                }
-                                value={data.category_id}
                                 options={category.map((item) => ({
                                     value: item.id,
                                     label: item.category_name,
@@ -153,7 +149,7 @@ export default function Create({ category, level, skills }) {
                 <Card>
                     <CardContent className="flex gap-5">
                         <div className="flex flex-col items-center justify-center rounded-sm p-2">
-                            {data.icon_source && (
+                            {data.icon_source && data.icon_source && (
                                 <img
                                     src={data.icon_source}
                                     alt="Icon "
@@ -163,21 +159,19 @@ export default function Create({ category, level, skills }) {
                         </div>
                         <div className="flex-1">
                             <div className="space-y-5">
+                                {/* {skills ? skills.icon.id : 'ss'} */}
                                 <CostumSelect
                                     title="Icon Type"
-                                    value={skills ? skills.icon.id : ''}
-                                    label={skills ? skills.icon.type : ''}
                                     options={[
                                         {
                                             value: 'dev-icon',
-                                            label: 'Dev Icon',
+                                            label: 'dev-icon',
                                         },
                                     ]}
                                     onChange={(e) =>
                                         setData('icon_type', e.target.value)
                                     }
                                 />
-
                                 <CustomInput
                                     label="Icon Source"
                                     value={data.icon_source}
