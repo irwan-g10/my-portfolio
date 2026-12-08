@@ -39,10 +39,10 @@ export default function CreateCategorySkill({ categorySkill }) {
                         <CustomInput
                             label="Category Name"
                             placeholder="Enter Category Name"
-                            // value={data.category_name}
-                            // onChange={(e) =>
-                            //     setData('category_name', e.target.value)
-                            // }
+                            value={data.category_name}
+                            onChange={(e) =>
+                                setData('category_name', e.target.value)
+                            }
                         />
                         <div className="flex justify-end">
                             <Button type="submit">Tambah Data</Button>

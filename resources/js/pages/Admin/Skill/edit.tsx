@@ -8,13 +8,14 @@ import { useForm } from '@inertiajs/react';
 import { Award } from 'lucide-react';
 
 export default function editSkill({ skills, category, level }) {
+    console.log(skills);
     const { data, setData, post, put, processing, errors, reset } = useForm({
         skill_name: skills ? skills.skill_name : '',
-        category_id: skills ? skills.category_id : '',
-        level_id: skills ? skills.level_id : '',
+        category_id: skills.category_id ? skills.category_id : '',
+        level_id: skills.level_id ? skills.level_id : '',
         percentage: skills ? skills.percentage : 0,
-        icon_source: skills ? skills.icon.source : '',
-        icon_type: skills ? skills.icon.type : '',
+        icon_source: skills.icon_id ? skills.icon.source : '',
+        icon_type: skills.icon_id ? skills.icon.type : '',
     });
 
     const handlePercentageChange = (value) => {
@@ -82,8 +83,11 @@ export default function editSkill({ skills, category, level }) {
                             />
                             <CostumSelect
                                 title="Category"
-                                label={skills.category.category_name}
-                                value={skills.category.id}
+                                label={
+                                    skills.category_id &&
+                                    skills.category.category_name
+                                }
+                                value={skills.category_id && skills.category.id}
                                 options={category.map((item) => ({
                                     value: item.id,
                                     label: item.category_name,
@@ -161,8 +165,8 @@ export default function editSkill({ skills, category, level }) {
                             <div className="space-y-5">
                                 {/* {skills ? skills.icon.id : 'ss'} */}
                                 <CostumSelect
-                                    label={skills.icon.type}
-                                    value={skills.icon.id}
+                                    label={data.icon_type}
+                                    value={skills.icon_id ? skills.icon.id : ''}
                                     title="Icon Type"
                                     options={[
                                         {

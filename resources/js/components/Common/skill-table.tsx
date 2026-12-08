@@ -50,11 +50,17 @@ export default function SkillTable({ skills }) {
                             <Award />
                             <div>{skill.skill_name}</div>
                         </TableCell>
-                        <TableCell>{skill.category.category_name}</TableCell>
+                        <TableCell>
+                            {skill.category_id
+                                ? skill.category.category_name
+                                : '-'}
+                        </TableCell>
                         <TableCell className="space-y-2">
                             <div className="flex justify-between">
                                 <div className="text-xs">
-                                    {skill.level.level_name}
+                                    {skill.level_id
+                                        ? skill.level.level_name
+                                        : '-'}
                                 </div>
                                 <div className="font-semibold">
                                     {skill.percentage} %

@@ -1,5 +1,5 @@
-import TableFooter from '@/components/Common/Admin/TableFooter';
-import TableHeader from '@/components/Common/Admin/TableHeader';
+import TableFooter from '@/components/Common/table-footer';
+import TableToolbar from '@/components/Common/table-toolbar';
 import CostumPagination from '@/components/costum-pagination';
 import { Card, CardContent } from '@/components/ui/card';
 import { useState } from 'react';
@@ -41,7 +41,7 @@ export default function CategorySkillContent({ category }) {
     return (
         <Card>
             <CardContent className="space-y-4">
-                <TableHeader
+                <TableToolbar
                     setSearching={setSearching}
                     addUrl="/category-skills/create"
                     title={'Category'}

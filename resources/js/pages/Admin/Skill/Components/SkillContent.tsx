@@ -1,14 +1,14 @@
-import TableFooter from '@/components/Common/Admin/TableFooter';
-import TableHeader from '@/components/Common/Admin/TableHeader';
+import SkillTable from '@/components/Common/skill-table';
+import TableFooter from '@/components/Common/table-footer';
+import TableToolbar from '@/components/Common/table-toolbar';
 import Pagination from '@/components/costum-pagination';
 import { Card, CardContent } from '@/components/ui/card';
-import SkillTable from './SkillTable';
 
 export default function SkillContent({ skills }) {
     return (
         <Card>
             <CardContent className="space-y-5">
-                <TableHeader
+                <TableToolbar
                     addUrl={'/skills/create'}
                     title={'Skill'}
                 />

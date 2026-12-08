@@ -18,7 +18,7 @@ class SkillController extends Controller
      */
     public function index()
     {
-        return Inertia::render('Admin/Skill/Index', [
+        return Inertia::render('Admin/Skill/index', [
             'skills' => Skill::with(['icon', 'category', 'level'])->latest()->paginate(5)
         ]);
     }

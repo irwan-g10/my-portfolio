@@ -2,6 +2,7 @@ import { useTheme } from '@/hooks/useTheme';
 import { usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import NavbarMainItem from '../Common/NavbarMainItem';
+import NavMainSubItem from '../Common/NavMainSubItem';
 import ThemeButton from '../Common/ThemeButton';
 
 export default function NavbarMain() {
@@ -58,10 +59,30 @@ export default function NavbarMain() {
                                 icon="bi-code-slash"
                                 href="/projects"
                             />
+                            <NavMainSubItem
+                                title="Tech Stack"
+                                icon="bi-tools"
+                                href="/category-skills"
+                            />
+                            <NavMainSubItem
+                                title="Status"
+                                icon="bi-tools"
+                                href="/level-skills"
+                            />
                             <NavbarMainItem
                                 title="Skills"
                                 icon="bi-tools"
                                 href="/skills"
+                            />
+                            <NavMainSubItem
+                                title="Category"
+                                icon="bi-tools"
+                                href="/category-skills"
+                            />
+                            <NavMainSubItem
+                                title="Level"
+                                icon="bi-tools"
+                                href="/level-skills"
                             />
 
                             <NavbarMainItem

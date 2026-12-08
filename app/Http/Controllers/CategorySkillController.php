@@ -34,18 +34,19 @@ class CategorySkillController extends Controller
      */
     public function store(Request $request)
     {
-        return $this->handleAPiRequests(function () use ($request) {
-            $validate = $request->validate([
-                'category_name' => 'required|string|max:255'
-            ]);
+        // return $this->handleAPiRequests(function () use ($request) {
+        $validate = $request->validate([
+            'category_name' => 'required|string|max:255'
+        ]);
 
-            $categorySkills = CategorySkill::create($validate);
-            return response()->json([
-                'status' => 'success',
-                'message' => 'Category Skill created succesfully',
-                'data' => $categorySkills
-            ], 201);
-        }, 'Failed to create category skill');
+        CategorySkill::create($validate);
+        //     return response()->json([
+        //         'status' => 'success',
+        //         'message' => 'Category Skill created succesfully',
+        //         'data' => $categorySkills
+        //     ], 201);
+        // }, 'Failed to create category skill');
+        return redirect()->route('category-skills.index')->with('success', 'Category Berhasil ditambahkan');
     }
 
     /**

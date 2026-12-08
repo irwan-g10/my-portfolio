@@ -3,7 +3,7 @@ import AdminLayout from '@/layouts/admin-layout';
 import { useForm } from '@inertiajs/react';
 import SkillContent from './Components/SkillContent';
 
-export default function IndexSkill({ skills, category, level }) {
+export default function SkillIndex({ skills, category, level }) {
     const { data, setData, post, processing, errors, reset } = useForm({
         name: '',
         category: '',
@@ -11,17 +11,13 @@ export default function IndexSkill({ skills, category, level }) {
 
     return (
         <AdminLayout title="Skill">
-            <div className="grid gap-5">
-                <div className="flex items-end gap-4">
-                    {/* {statistic.map((stat) => ( */}
-
-                    <StatisticCard
-                        key={'Skill'}
-                        title={'Skill'}
-                        total={skills.total}
-                        active
-                    />
-                </div>
+            <div className="space-y-4">
+                <StatisticCard
+                    key={'Skill'}
+                    title={'Skill'}
+                    total={skills.total}
+                    active
+                />
 
                 <SkillContent skills={skills} />
             </div>

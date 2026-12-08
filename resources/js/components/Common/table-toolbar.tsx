@@ -7,7 +7,7 @@ import {
 import { Link } from '@inertiajs/react';
 import { LayoutGrid, SearchIcon, Table } from 'lucide-react';
 
-export default function TableHeader({ title, addUrl, onClick, setSearching }) {
+export default function TableToolbar({ title, addUrl, onClick, setSearching }) {
     return (
         <div className="grid w-full grid-cols-5 items-center gap-2">
             <div className="col-span-2 grid grid-cols-2 gap-2">
