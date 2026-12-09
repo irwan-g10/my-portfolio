@@ -7,7 +7,7 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
-import { router } from '@inertiajs/react';
+import { Link, router } from '@inertiajs/react';
 import { PencilLine, Trash2 } from 'lucide-react';
 
 export default function LevelSkillTable({ level }) {
@@ -57,9 +57,14 @@ export default function LevelSkillTable({ level }) {
                         <TableCell className="p-3">{lvl.level_name}</TableCell>
                         <TableCell className="p-3">
                             <Button variant="alert">
-                                <PencilLine />
+                                <Link href={`/level-skills/edit/${lvl.id}`}>
+                                    <PencilLine />
+                                </Link>
                             </Button>
-                            <Button variant="destructive">
+                            <Button
+                                variant="destructive"
+                                onClick={() => handleDelete(lvl.id)}
+                            >
                                 <Trash2 />
                             </Button>
                         </TableCell>

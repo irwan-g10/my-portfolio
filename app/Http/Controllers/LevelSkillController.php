@@ -38,12 +38,12 @@ class LevelSkillController extends Controller
     public function store(Request $request)
     {
         $validate = $request->validate([
-            'name' => 'string|required|max:255'
+            'level_name' => 'string|required|max:255'
         ]);
 
         LevelSkill::create($validate);
 
-        return redirect()->route('skills.index')->with('Success', 'Level Created Succesfully');
+        return redirect()->route('level-skills.index')->with('Success', 'Level Created Succesfully');
     }
 
     /**
@@ -59,7 +59,9 @@ class LevelSkillController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        return Inertia::render('Admin/LevelSkill/edit', [
+            'level' => LevelSkill::findOrFail($id)
+        ]);
     }
 
     /**
@@ -67,7 +69,15 @@ class LevelSkillController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $level = LevelSkill::findOrFail($id);
+
+        $validate = $request->validate([
+            'level_name' => 'required|string|max:255'
+        ]);
+
+        $level->update($validate);
+
+        return redirect()->route('level-skills.index')->with('Success', 'Level updated Succesfully');
     }
 
     /**
@@ -75,6 +85,11 @@ class LevelSkillController extends Controller
      */
     public function destroy(string $id)
     {
+        $level = LevelSkill::findOrFail($id);
+
+        $level->delete();
+
+        return redirect()->route('level-skills.index')->with('Success', 'Level deleted Succesfully');
         //
     }
 }

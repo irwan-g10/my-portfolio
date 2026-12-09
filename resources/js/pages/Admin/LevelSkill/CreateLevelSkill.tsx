@@ -4,9 +4,9 @@ import CustomInput from '@/components/ui/custom-input';
 import AdminLayout from '@/layouts/admin-layout';
 import { useForm } from '@inertiajs/react';
 
-export default function CreateLevelSkill({ levelSkill }) {
+export default function CreateLevelSkill() {
     const { data, setData, post, put, processing, errors, reset } = useForm({
-        name: levelSkill?.status || '',
+        level_name: '',
     });
     const handleSumbit = (e) => {
         e.preventDefault();
@@ -39,8 +39,10 @@ export default function CreateLevelSkill({ levelSkill }) {
                         <CustomInput
                             label="Level Name"
                             placeholder="Enter Level Name"
-                            // value={data.name}
-                            // onChange={(e) => setData('name', e.target.value)}
+                            value={data.level_name}
+                            onChange={(e) =>
+                                setData('level_name', e.target.value)
+                            }
                         />
                         <div className="flex justify-end">
                             <Button type="submit">Tambah data </Button>

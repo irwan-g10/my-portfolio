@@ -61,7 +61,10 @@ Route::get('/category-skills/create', [CategorySkillController::class, 'create']
 
 Route::get('/level-skills', [LevelSkillController::class, 'index'])->name('level-skills.index');
 Route::get('/level-skills/create', [LevelSkillController::class, 'create'])->name('level-skills.create');
+Route::get('/level-skills/edit/{id}', [LevelSkillController::class, 'edit'])->name('level-skills.edit');
 Route::post('/api/level-skills', [LevelSkillController::class, 'store'])->name('level-skills.store');
+Route::put('/api/level-skills/{id}', [LevelSkillController::class, 'update'])->name('level-skills.update');
+Route::delete('/api/level-skills/{id}', [LevelSkillController::class, 'destroy'])->name('level-skills.destroy');
 
 
 Route::post('/api/category-skills', [CategorySkillController::class, 'store'])->name('category-skills.store');
