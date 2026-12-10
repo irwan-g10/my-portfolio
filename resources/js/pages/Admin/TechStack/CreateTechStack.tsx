@@ -1,19 +1,18 @@
-import Card from '@/components/ui/costumCard';
-import Button from '@/components/ui/CustomButton';
-import Dropdown from '@/components/ui/Dropdown';
-import Input from '@/components/ui/Input';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import CostumSelect from '@/components/ui/costum-select';
+import CustomInput from '@/components/ui/custom-input';
+import AdminLayout from '@/layouts/admin-layout';
 import { useForm } from '@inertiajs/react';
-import AdminLayout from '../AdminLayout';
 
 export default function CreateTechStack({ techStack, isUpdate }) {
     const { data, setData, post, put, processing, errors, reset } = useForm({
-        title: techStack?.title || '',
-        job_desc: techStack?.job_desc || '',
-        description: techStack?.description || '',
+        tech_stack_name: '',
+        job_desc: '',
+        description: '',
 
-        icon_type: techStack?.icon_type || '',
-        icon_source: techStack?.source || '',
-        icon_category: 'tech-stack',
+        icon_type: '',
+        icon_source: '',
     });
     // console.log(techStack);
 
@@ -21,47 +20,47 @@ export default function CreateTechStack({ techStack, isUpdate }) {
         e.preventDefault();
 
         console.log(data);
-        if (isUpdate) {
-            put(`/api/tech-stacks/${techStack.id}`, {
-                onSuccess: () => reset(),
-                onError: (errors) => {
-                    console.log(errors);
-                },
-            });
-        } else {
-            post('/api/tech-stacks', {
-                onSuccess: () => reset(),
-                onError: (errors) => {
-                    console.log(errors);
-                },
-            });
-        }
+        // if (isUpdate) {
+        //     put(`/api/tech-stacks/${techStack.id}`, {
+        //         onSuccess: () => reset(),
+        //         onError: (errors) => {
+        //             console.log(errors);
+        //         },
+        //     });
+        // } else {
+        post('/api/tech-stacks', {
+            onSuccess: () => reset(),
+            onError: (errors) => {
+                console.log(errors);
+            },
+        });
+        // }
     };
     return (
         <AdminLayout>
-            <Card className="grid gap-2">
-                <form onSubmit={handleSubmit}>
-                    <div>
-                        <Input
+            <form
+                onSubmit={handleSubmit}
+                className="space-y-4"
+            >
+                <Card>
+                    <CardContent className="space-y-4">
+                        <CustomInput
                             label="Tech Stack Name"
                             placeholder="Enter Tech Stack Name"
-                            value={data.title}
-                            onChange={(e) => setData('title', e.target.value)}
+                            value={data.tech_stack_name}
+                            onChange={(e) =>
+                                setData('tech_stack_name', e.target.value)
+                            }
                         />
-                        <Input
-                            type="textarea"
+                        <CustomInput
                             label="Job Description"
                             placeholder="Enter Job Description"
-                            rows={2}
                             value={data.job_desc}
                             onChange={(e) =>
                                 setData('job_desc', e.target.value)
                             }
                         />
-                    </div>
-                    <div>
-                        <Input
-                            type="textarea"
+                        <CustomInput
                             label="Description"
                             placeholder="Enter Description"
                             value={data.description}
@@ -70,64 +69,49 @@ export default function CreateTechStack({ techStack, isUpdate }) {
                             }
                             // rows={4}
                         />
-                    </div>
-                    <div className="grid grid-cols-3 gap-2">
-                        <div className="flex items-center justify-center rounded-sm bg-red-500 p-2">
-                            <i className="devicon-react-original text-6xl"></i>
+                    </CardContent>
+                </Card>
+                <Card>
+                    <CardContent className="flex gap-5">
+                        <div className="flex flex-col items-center justify-center rounded-sm p-2">
+                            {data.icon_source && data.icon_source && (
+                                <img
+                                    src={data.icon_source}
+                                    alt="Icon "
+                                    className="h-20 w-20"
+                                />
+                            )}
                         </div>
-                        <div className="col-span-2 gap-2">
-                            <div className="grid grid-cols-3 gap-2">
-                                <Input
-                                    type="text"
-                                    label="Icon"
-                                    placeholder="Enter Icon"
-                                    value={data.title}
-                                    disabled
+                        <div className="flex-1">
+                            <div className="space-y-5">
+                                {/* {skills ? skills.icon.id : 'ss'} */}
+                                <CostumSelect
+                                    title="Icon Type"
+                                    options={[
+                                        {
+                                            value: 'dev-icon',
+                                            label: 'dev-icon',
+                                        },
+                                    ]}
+                                    onChange={(e) =>
+                                        setData('icon_type', e.target.value)
+                                    }
                                 />
-                                <Input
-                                    label="category"
-                                    disabled
-                                    value={data.icon_category}
+                                <CustomInput
+                                    label="Icon Source"
+                                    value={data.icon_source}
+                                    onChange={(e) =>
+                                        setData('icon_source', e.target.value)
+                                    }
                                 />
-                                <div className="flex items-end">
-                                    <div className="mb-3 w-full">
-                                        <Dropdown
-                                            name="icon"
-                                            options={[
-                                                'bootstrap-icons',
-                                                'dev-icons',
-                                                'image',
-                                            ]}
-                                            value={data.icon_type}
-                                            onChange={(e) =>
-                                                setData(
-                                                    'icon_type',
-                                                    e.target.value,
-                                                )
-                                            }
-                                            label="Select Type"
-                                        />
-                                    </div>
-                                </div>
                             </div>
-                            <Input
-                                label="Source"
-                                onChange={(e) =>
-                                    setData('icon_source', e.target.value)
-                                }
-                                value={data.icon_source}
-                                placeholder="Enter Source"
-                            />
                         </div>
-                    </div>
-                    <div className="flex justify-end gap-2">
-                        <Button
-                            title="Create Tech Stack"
-                            type="submit"
-                        />
-                    </div>
-                </form>
-            </Card>
+                    </CardContent>
+                </Card>
+                <div className="flex justify-end gap-2">
+                    <Button type="submit">Create Tech Stack</Button>
+                </div>
+            </form>
         </AdminLayout>
     );
 }

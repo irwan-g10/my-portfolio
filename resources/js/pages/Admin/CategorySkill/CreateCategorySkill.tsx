@@ -4,9 +4,9 @@ import CustomInput from '@/components/ui/custom-input';
 import AdminLayout from '@/layouts/admin-layout';
 import { useForm } from '@inertiajs/react';
 
-export default function CreateCategorySkill({ categorySkill }) {
+export default function CreateCategorySkill() {
     const { data, setData, post, put, processing, errors, reset } = useForm({
-        category_name: categorySkill?.status || '',
+        category_name: '',
     });
     const handleSumbit = (e) => {
         e.preventDefault();

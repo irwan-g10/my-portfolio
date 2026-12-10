@@ -15,22 +15,17 @@ class TechStackController extends Controller
      */
     public function index()
     {
-        return Inertia::render('Admin/TechStack/TechStack',['techStacks' => TechStack::with('icon')->paginate(5)]);
+        return Inertia::render('Admin/TechStack/TechStack', ['techStacks' => TechStack::with('icon')->paginate(5)]);
     }
 
     /**
      * Show the form for creating a new resource.
      */
-    public function create($id = null)
+    public function create()
     {
-        $techStack = null;
-        if($id){
-            $techStack = TechStack::findOrFail($id);
-        }
-        return Inertia::render('Admin/TechStack/CreateTechStack',[
-            'techStack' => $techStack,
-            'isUpdate' => $id ? true : false
-        ]);
+
+
+        return Inertia::render('Admin/TechStack/CreateTechStack');
     }
 
     /**
@@ -39,51 +34,54 @@ class TechStackController extends Controller
     public function store(Request $request)
     {
         $validate = $request->validate([
-            'title' => 'required|string|max:255',
-            'job_desc'=> 'nullable|string',
+            'tech_stack_name' => 'required|string|max:255',
+            'job_desc' => 'nullable|string',
             'description' => 'nullable|string',
             'icon_type' => 'nullable|string',
             'icon_source' => 'nullable|string',
-            'icon_category' => 'nullable|string',
+
         ]);
 
         DB::transaction(function () use ($validate) {
+            $iconId = null;
 
-            $icon = Icon::create([
-                'name' => $validate['title'],
-                'type' => $validate['icon_type'],
-                'source' => $validate['icon_source'],
-                'category' => $validate['icon_category'],
-            ]);
+            if (!empty($validate['icon_type']) && !empty($validate['icon_source'])) {
+
+                $icon = Icon::create([
+                    'icon_name' => "tech_stack-{$validate['tech_stack_name']}",
+                    'type' => $validate['icon_type'],
+                    'source' => $validate['icon_source'],
+                    'category' => 'Tech Stack'
+                ]);
+
+                $iconId = $icon->id;
+            }
+
             TechStack::create([
-                'title' => $validate['title'],
+                'tech_stack_name' => $validate['tech_stack_name'],
                 'job_desc' => $validate['job_desc'],
                 'description' => $validate['description'],
                 'icon_id' => $icon->id,
             ]);
-            });
-            
-            return redirect()->route('tech-stacks.index')->with('success', 'Tech Stack created successfully.');
+        });
 
+        return redirect()->route('tech-stacks.index')->with('success', 'Tech Stack created successfully.');
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
-    {
-        
-    }
+    public function show(string $id) {}
 
     /**
      * Show the form for editing the specified resource.
      */
     public function edit(Request $request, string $id)
     {
-        
-    $validate = $request->validate([
+
+        $validate = $request->validate([
             'title' => 'required|string|max:255',
-            'job_desc'=> 'nullable|string',
+            'job_desc' => 'nullable|string',
             'description' => 'nullable|string',
         ]);
 

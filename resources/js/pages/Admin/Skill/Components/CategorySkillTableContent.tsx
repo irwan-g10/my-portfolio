@@ -7,7 +7,7 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
-import { router } from '@inertiajs/react';
+import { Link, router } from '@inertiajs/react';
 import { PencilLine, Trash2 } from 'lucide-react';
 
 export default function CategorySkillTableContent({
@@ -18,7 +18,7 @@ export default function CategorySkillTableContent({
     const handleDelete = (id) => {
         if (confirm('Apakah kamu yakin ingin menghapus data ini?')) {
             // 2. Jalankan request DELETE ke route Laravel
-            router.delete(`/api/tech-stacks/${id}`, {
+            router.delete(`/api/category-skills/${id}`, {
                 onSuccess: () => {
                     // Opsional: Pesan sukses atau aksi setelah terhapus
                     console.log('Data berhasil dihapus');
@@ -71,9 +71,14 @@ export default function CategorySkillTableContent({
                         </TableCell>
                         <TableCell className="p-3">
                             <Button variant="alert">
-                                <PencilLine />
+                                <Link href={`/category-skills/${category.id}`}>
+                                    <PencilLine />
+                                </Link>
                             </Button>
-                            <Button variant="destructive">
+                            <Button
+                                variant="destructive"
+                                onClick={() => handleDelete(category.id)}
+                            >
                                 <Trash2 />
                             </Button>
                         </TableCell>

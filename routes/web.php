@@ -57,6 +57,10 @@ Route::get('/certificates/create', [CertificateController::class, 'create'])->na
 
 Route::get('/category-skills', [CategorySkillController::class, 'index'])->name('category-skills.index');
 Route::get('/category-skills/create', [CategorySkillController::class, 'create'])->name('category-skills.create');
+Route::get('/category-skills/{id}', [CategorySkillController::class, 'edit'])->name('category-skills.edit');
+
+Route::put('/api/category-skills/{id}', [CategorySkillController::class, 'update'])->name('category-skills.update');
+Route::delete('/api/category-skills/{id}', [CategorySkillController::class, 'destroy'])->name('category-skills.destroy');
 
 
 Route::get('/level-skills', [LevelSkillController::class, 'index'])->name('level-skills.index');

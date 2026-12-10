@@ -1,6 +1,14 @@
-import ActionButton from '@/components/Common/Admin/ActionButton';
-import IconGenerate from '@/components/IconGenerate';
-import { router } from '@inertiajs/react';
+import { Button } from '@/components/ui/button';
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from '@/components/ui/table';
+import { Link, router } from '@inertiajs/react';
+import { PencilLine, Trash2 } from 'lucide-react';
 
 export default function TechStackTableContent({ techStacks }) {
     const handleDelete = (id) => {
@@ -15,52 +23,56 @@ export default function TechStackTableContent({ techStacks }) {
         }
     };
     return (
-        <div className="w-full">
-            <table className="w-full border-collapse text-left">
-                <thead>
-                    <tr className="bg-slate-950/50 text-xs text-slate-400 uppercase">
-                        <th className="w-1 p-3">
+        <Table>
+            <TableHeader>
+                <TableRow>
+                    <TableHead className="w-1 p-3">
+                        <input type="checkbox" />
+                    </TableHead>
+                    <TableHead className="w-1 p-3">No</TableHead>
+                    <TableHead className="w-2/10 p-3">
+                        Tech Stack Name
+                    </TableHead>
+                    <TableHead className="w-3/10 p-3">Jobdesc</TableHead>
+                    <TableHead className="w-5/10 p-3">Description</TableHead>
+                    <TableHead className="w-1 p-3 text-center">
+                        Action
+                    </TableHead>
+                </TableRow>
+            </TableHeader>
+            <TableBody>
+                {techStacks.map((project, index) => (
+                    <TableRow key={project.id}>
+                        <TableCell className="p-3 text-center whitespace-nowrap">
                             <input type="checkbox" />
-                        </th>
-                        <th className="w-1 p-3">No</th>
-                        <th className="w-1 p-3">Icon</th>
-                        <th className="w-2/10 p-3">Tech Stack Name</th>
-                        <th className="w-3/10 p-3">Jobdesc</th>
-                        <th className="w-5/10 p-3">Description</th>
-                        <th className="w-1 p-3 text-center">Action</th>
-                    </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-600">
-                    {techStacks.map((project, index) => (
-                        <tr
-                            key={project.id}
-                            className={`hover:bg-slate-600 ${index % 2 === 0 ? '' : 'bg-slate-950/50'} `}
-                        >
-                            <td className="p-3 text-center whitespace-nowrap">
-                                <input type="checkbox" />
-                            </td>
-                            <td className="p-3">{index + 1}</td>
-                            <td className="p-3">
-                                <IconGenerate
-                                    icon={project.icon}
-                                    className="text-lg"
-                                />
-                            </td>
-                            <td className="p-3">{project.title}</td>
-                            <td className="p-3">{project.job_desc}</td>
-                            <td className="p-3">{project.description}</td>
-                            <td className="p-3">
-                                <ActionButton
-                                    handleDelete={() =>
-                                        handleDelete(project.id)
-                                    }
-                                    href={`/tech-stacks/${project.id}/update`}
-                                />
-                            </td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
-        </div>
+                        </TableCell>
+                        <TableCell className="p-3">{index + 1}</TableCell>
+
+                        <TableCell className="p-3">
+                            {project.tech_stack_name}
+                        </TableCell>
+                        <TableCell className="p-3">
+                            {project.job_desc}
+                        </TableCell>
+                        <TableCell className="p-3">
+                            {project.description}
+                        </TableCell>
+                        <TableCell className="p-3">
+                            <Button variant="alert">
+                                <Link href={`/tech-stacks/edit/${project.id}`}>
+                                    <PencilLine />
+                                </Link>
+                            </Button>
+                            <Button
+                                variant="destructive"
+                                onClick={() => handleDelete(project.id)}
+                            >
+                                <Trash2 />
+                            </Button>
+                        </TableCell>
+                    </TableRow>
+                ))}
+            </TableBody>
+        </Table>
     );
 }

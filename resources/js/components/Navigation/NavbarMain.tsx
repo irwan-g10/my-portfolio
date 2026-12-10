@@ -62,7 +62,7 @@ export default function NavbarMain() {
                             <NavMainSubItem
                                 title="Tech Stack"
                                 icon="bi-tools"
-                                href="/category-skills"
+                                href="/tech-stacks"
                             />
                             <NavMainSubItem
                                 title="Status"

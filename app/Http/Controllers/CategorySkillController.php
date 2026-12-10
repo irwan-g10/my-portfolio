@@ -60,28 +60,27 @@ class CategorySkillController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id) {}
+    public function edit(string $id)
+    {
+        return Inertia::render('Admin/CategorySkill/edit', [
+            'category' => CategorySkill::findOrFail($id)
+        ]);
+    }
 
     /**
      * Update the specified resource in storage.
      */
     public function update(Request $request, string $id)
     {
-        return $this->handleAPiRequests(function () use ($request, $id) {
-            $categorySkills = CategorySkill::findOrFail($id);
+        // return $this->handleAPiRequests(function () use ($request, $id) {
+        $category = CategorySkill::findOrFail($id);
 
-            $validate = $request->validate([
-                'category_name' => 'required|string|max:255'
-            ]);
+        $validate = $request->validate([
+            'category_name' => 'required|string|max:255'
+        ]);
 
-            $categorySkills->update($validate);
-
-            return response()->json([
-                'status' => 'success',
-                'message' => 'Category Skill updated successfully',
-                'data' => $categorySkills
-            ]);
-        }, 'Failed to update Category Skill');
+        $category->update($validate);
+        return redirect()->route('category-skills.index')->with('success', 'Category Berhasil dirubah');
     }
 
     /**
@@ -89,14 +88,9 @@ class CategorySkillController extends Controller
      */
     public function destroy(string $id)
     {
-        return $this->handleAPiRequests(function () use ($id) {
-            $categorySkill = CategorySkill::findOrFail($id);
-            $categorySkill->delete();
+        $category = CategorySkill::findOrFail($id);
+        $category->delete();
 
-            return response()->json([
-                'status' => 'success',
-                'message' => 'Category Skill deleted successfully'
-            ]);
-        }, 'Failed to delete Category');
+        return redirect()->route('category-skills.index')->with('success', 'Category Berhasil dirubah');
     }
 }
