@@ -1,12 +1,12 @@
-import Card from '@/components/ui/costumCard';
-import Button from '@/components/ui/CustomButton';
-import Input from '@/components/ui/Input';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import CustomInput from '@/components/ui/custom-input';
+import AdminLayout from '@/layouts/admin-layout';
 import { useForm } from '@inertiajs/react';
-import AdminLayout from '../AdminLayout';
 
-export default function CreateStatusProject({ statusProject }) {
+export default function CreateStatusProject() {
     const { data, setData, post, put, processing, errors, reset } = useForm({
-        status: statusProject?.status || '',
+        status_name: '',
     });
 
     const handleSumbit = (e) => {
@@ -31,25 +31,26 @@ export default function CreateStatusProject({ statusProject }) {
     };
     return (
         <AdminLayout>
-            <Card className="grid gap-2">
-                <form
-                    className="grid gap-2"
-                    onSubmit={handleSumbit}
-                >
-                    <Input
-                        label="Status Project Name"
-                        placeholder="Enter Status Project Name"
-                        value={data.status}
-                        onChange={(e) => setData('status', e.target.value)}
-                    />
-                    <div className="flex justify-end">
-                        <Button
-                            type="submit"
-                            title={'Tambahkan data'}
+            <form
+                className="grid gap-2"
+                onSubmit={handleSumbit}
+            >
+                <Card>
+                    <CardContent className="space-y-4">
+                        <CustomInput
+                            label="Status Project Name"
+                            placeholder="Enter Status Project Name"
+                            value={data.status_name}
+                            onChange={(e) =>
+                                setData('status_name', e.target.value)
+                            }
                         />
-                    </div>
-                </form>
-            </Card>
+                        <div className="flex justify-end">
+                            <Button type="submit">Tambah data</Button>
+                        </div>
+                    </CardContent>
+                </Card>
+            </form>
         </AdminLayout>
     );
 }

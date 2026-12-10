@@ -67,7 +67,7 @@ export default function NavbarMain() {
                             <NavMainSubItem
                                 title="Status"
                                 icon="bi-tools"
-                                href="/level-skills"
+                                href="/status-projects"
                             />
                             <NavbarMainItem
                                 title="Skills"

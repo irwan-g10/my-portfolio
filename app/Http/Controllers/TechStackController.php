@@ -78,17 +78,18 @@ class TechStackController extends Controller
      */
     public function edit(Request $request, string $id)
     {
+        return Inertia::render('Admin/TechStack/edit', ['techStack' => TechStack::with('icon')->findOrFail($id)]);
 
-        $validate = $request->validate([
-            'title' => 'required|string|max:255',
-            'job_desc' => 'nullable|string',
-            'description' => 'nullable|string',
-        ]);
+        // $validate = $request->validate([
+        //     'title' => 'required|string|max:255',
+        //     'job_desc' => 'nullable|string',
+        //     'description' => 'nullable|string',
+        // ]);
 
-        $project = TechStack::findOrFail($id);
-        $project->update($validate);
+        // $project = TechStack::findOrFail($id);
+        // $project->update($validate);
 
-        return redirect()->route('tech-stacks.index')->with('success', 'Tech Stack updated successfully.');
+        // return redirect()->route('tech-stacks.index')->with('success', 'Tech Stack updated successfully.');
     }
 
     /**

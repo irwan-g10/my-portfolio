@@ -76,7 +76,7 @@ Route::get('/api/category-skills', [CategorySkillController::class, 'index'])->n
 
 Route::get('/tech-stacks', [TechStackController::class, 'index'])->name('tech-stacks.index');
 Route::get('/tech-stacks/create', [TechStackController::class, 'create'])->name('tech-stacks.create');
-Route::get('/tech-stacks/{id}/update', [TechStackController::class, 'create'])->name('tech-stacks.update');
+Route::get('/tech-stacks/edit/{id}', [TechStackController::class, 'edit'])->name('tech-stacks.update');
 
 Route::post('/api/tech-stacks', [TechStackController::class, 'store'])->name('tech-stacks.store');
 Route::put('/api/tech-stacks/{id}', [TechStackController::class, 'edit'])->name('tech-stacks.edit');
@@ -84,7 +84,10 @@ Route::delete('/api/tech-stacks/{id}', [TechStackController::class, 'destroy'])-
 
 Route::get('/status-projects', [StatusProjectController::class, 'index'])->name('status-projects.index');
 Route::get('/status-projects/create', [StatusProjectController::class, 'create'])->name('status-projects.create');
+Route::get('/status-projects/edit/{id}', [StatusProjectController::class, 'edit'])->name('status-projects.create');
 
 Route::post('/api/status-projects', [StatusProjectController::class, 'store'])->name('status-projects.store');
+Route::put('/api/status-projects/{id}', [StatusProjectController::class, 'update'])->name('status-projects.update');
+Route::delete('/api/status-projects/{id}', [StatusProjectController::class, 'destroy'])->name('status-projects.destroy');
 
 require __DIR__ . '/settings.php';

@@ -30,7 +30,7 @@ class StatusProjectController extends Controller
     public function store(Request $request)
     {
         $validate = $request->validate([
-            'status' => 'required|string|max:255',
+            'status_name' => 'required|string|max:255',
         ]);
 
         StatusProject::create($validate);
@@ -52,7 +52,9 @@ class StatusProjectController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        return Inertia::render('Admin/StatusProject/edit', [
+            'status' => StatusProject::findOrFail($id)
+        ]);
     }
 
     /**
@@ -60,7 +62,13 @@ class StatusProjectController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $status = StatusProject::findOrFail($id);
+        $validate = $request->validate([
+            'status_name' => 'string|required|max:255'
+        ]);
+
+        $status->update($validate);
+        return redirect()->route('status-projects.index')->with('success', 'Status Project updated successfully.');
     }
 
     /**
@@ -68,6 +76,9 @@ class StatusProjectController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $techStack = StatusProject::findOrFail($id);
+        $techStack->delete();
+
+        return redirect()->route('status-projects.index')->with('success', 'Status deleted successfully.');
     }
 }
