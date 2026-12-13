@@ -18,6 +18,7 @@ export default function Create({ skills, statusProject, techStack }) {
         contributor: '',
         label: '',
         description: '',
+        is_featured: false,
         demo_url: '',
         github_url: '',
         status: '',
@@ -30,10 +31,11 @@ export default function Create({ skills, statusProject, techStack }) {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        // post('/projects', {
-        //     onSuccess: () => reset(),
-        // });
-        console.log(data.skills);
+        post('/projects', {
+            onSuccess: () => reset(),
+            onError: (errors) => console.log(errors),
+        });
+        // console.log(data);
     };
     return (
         <AdminLayout title="Tambah Data Project">

@@ -43,14 +43,14 @@ class ProjectController extends Controller
             'demo_url' => 'nullable|string',
             'github_url' => 'nullable|string',
             'description' => 'nullable|string',
-            'status' => 'nullable|string',
-            'tech_stack' => 'nullable|string',
+            'status' => 'nullable|exists:status_projects,id',
+            'tech_stack' => 'nullable|exists:tech_stacks,id',
             'features' => 'nullable|array',
             'thumbnail' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
             'galery' => 'nullable|array',
+            'galery.*' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
             'skills' => 'nullable|array',
             'skills.*' => 'exists:skills,id',
-            'galery.*' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
 
         ]);
 
@@ -59,28 +59,28 @@ class ProjectController extends Controller
         // 1. Buat project dulu dan AMBIL data request KECUALI 'skills'
         $project = Project::create($request->except('skills', 'galery', 'thumbnail'));
 
-        // 2. Masukkan relasi skill yang dipilih ke tabel pivot 'project_to_skill'
+        // // 2. Masukkan relasi skill yang dipilih ke tabel pivot 'project_to_skill'
         if ($request->has('skills')) {
-            $project->skills()->sync($request->input('skills'));
+            $project->skills()->sync($validate['skills'] ?? []);
         }
-        if ($request->hasFile('galery')) {
-            foreach ($request->file('galery') as $file) {
-                $filename = 'galery_' . time() . '-' . uniqid() . '.' . $file->getClientOriginalExtension();
+        // if ($request->hasFile('galery')) {
+        //     foreach ($request->file('galery') as $file) {
+        //         $filename = 'galery_' . time() . '-' . uniqid() . '.' . $file->getClientOriginalExtension();
 
-                $path = $file->storeAs('projects/galery', $filename, 'public');
-                $project->galeries()->create(
-                    ['image_path' => $path]
-                );
-            }
-        }
-        if ($request->hasFile('thumbnail')) {
-            $filename = 'thumbnail' . time() . '-' . uniqid() . '.' . $request->file('thumbnail')->getClientOriginalExtension();
+        //         $path = $file->storeAs('projects/galery', $filename, 'public');
+        //         $project->galeries()->create(
+        //             ['image_path' => $path]
+        //         );
+        //     }
+        // }
+        // if ($request->hasFile('thumbnail')) {
+        //     $filename = 'thumbnail' . time() . '-' . uniqid() . '.' . $request->file('thumbnail')->getClientOriginalExtension();
 
-            $path = $request->file('thumbnail')->storeAs('projects/thumbnail', $filename, 'public');
-            $project->update([
-                'thumbnail' => $path
-            ]);
-        }
+        //     $path = $request->file('thumbnail')->storeAs('projects/thumbnail', $filename, 'public');
+        //     $project->update([
+        //         'thumbnail' => $path
+        //     ]);
+        // }
 
         return redirect()->route('projects.index')->with('success', 'Project berhasil ditambahkan!');
     }

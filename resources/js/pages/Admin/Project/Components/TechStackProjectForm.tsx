@@ -18,7 +18,11 @@ export default function TechStackProjectForm({ data, setData, techStack }) {
                     <Label className="font-bold whitespace-nowrap">
                         Tech Stack
                     </Label>
-                    <RadioGroup className="flex flex-wrap">
+                    <RadioGroup
+                        className="flex flex-wrap"
+                        value={data.tech_stack ?? ''}
+                        onValueChange={(value) => setData('tech_stack', value)}
+                    >
                         {techStack.map((item) => (
                             <div
                                 className="flex items-center gap-3"
