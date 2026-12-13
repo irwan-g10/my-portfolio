@@ -55,7 +55,7 @@ class SkillController extends Controller
         DB::transaction(function () use ($validate) {
             $iconId = null;
 
-            if (!empty($validate['icon_type'] && !empty($validate['icon_source']))) {
+            if (!empty($validate['icon_type']) && !empty($validate['icon_source'])) {
 
                 $icon = Icon::create([
                     'icon_name' => "skill-{$validate['skill_name']}",
@@ -69,14 +69,14 @@ class SkillController extends Controller
 
             Skill::create([
                 'skill_name' => $validate['skill_name'],
-                'category_id' => $validate['category_id'],
-                'level_id' => $validate['level_id'],
-                'percentage' => $validate['percentage'],
+                'category_id' => $validate['category_id'] ?? null,
+                'level_id'    => $validate['level_id'] ?? null,
+                'percentage'  => $validate['percentage'] ?? 0,
                 'icon_id' => $iconId,
             ]);
         });
 
-        return redirect()->route('skills.index')->with('success', 'Skill Berhasil ditambahkan');
+        return back()->with('success', 'Skill Berhasil ditambahkan');
     }
 
     /**

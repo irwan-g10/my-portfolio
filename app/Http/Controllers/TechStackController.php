@@ -65,7 +65,7 @@ class TechStackController extends Controller
             ]);
         });
 
-        return redirect()->route('tech-stacks.index')->with('success', 'Tech Stack created successfully.');
+        return back()->with('success', 'Tech Stack created successfully.');
     }
 
     /**

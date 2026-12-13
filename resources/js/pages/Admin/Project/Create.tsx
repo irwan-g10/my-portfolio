@@ -10,15 +10,16 @@ import TechStackProjectForm from './Components/TechStackProjectForm';
 import ThumbnailProjectForm from './Components/ThumbnailProjectForm';
 
 export default function Create({ skills, statusProject, techStack }) {
+    // console.log(statusProject);
     const { data, setData, post, processing, errors, reset } = useForm({
         title: '',
         role: '',
         created_date: '',
         contributor: '',
         label: '',
+        description: '',
         demo_url: '',
         github_url: '',
-        description: '',
         status: '',
         tech_stack: '',
         features: [] as string[],
@@ -29,10 +30,10 @@ export default function Create({ skills, statusProject, techStack }) {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        post('/projects', {
-            onSuccess: () => reset(),
-        });
-        // console.log(data);
+        // post('/projects', {
+        //     onSuccess: () => reset(),
+        // });
+        console.log(data.skills);
     };
     return (
         <AdminLayout title="Tambah Data Project">

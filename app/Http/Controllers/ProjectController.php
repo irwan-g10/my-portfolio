@@ -26,7 +26,7 @@ class ProjectController extends Controller
      */
     public function create()
     {
-        return Inertia::render('Admin/Project/Create', ['skills' => Skill::all(), 'statusProject' => StatusProject::all(), 'techStack' => TechStack::all()]);
+        return Inertia::render('Admin/Project/Create', ['skills' => Skill::latest()->get(), 'statusProject' => StatusProject::all(), 'techStack' => TechStack::all()]);
     }
 
     /**

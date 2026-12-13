@@ -1,14 +1,18 @@
 import { ReactNode } from 'react';
 import { InputGroup, InputGroupAddon, InputGroupInput } from './input-group';
 import { Label } from './label';
+import { Textarea } from './textarea';
 
 interface CustomInputProps {
     label?: string;
     placeholder?: string;
     value?: string;
     name?: string;
+    type?: string;
+    row?: number;
     icon?: ReactNode;
     inline?: boolean;
+    onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
 export default function CustomInput({
@@ -18,6 +22,8 @@ export default function CustomInput({
     name,
     icon,
     inline = false,
+    row = 4,
+    type = 'text',
     onChange,
 }: CustomInputProps) {
     return (
@@ -28,15 +34,26 @@ export default function CustomInput({
             >
                 {label}
             </Label>
-            <InputGroup>
-                <InputGroupInput
+            {type === 'text' || type === 'date' ? (
+                <InputGroup>
+                    <InputGroupInput
+                        placeholder={`Please input ${label}s`}
+                        id={name}
+                        value={value}
+                        type={type}
+                        onChange={onChange}
+                    />
+                    <InputGroupAddon>{icon}</InputGroupAddon>
+                </InputGroup>
+            ) : (
+                <Textarea
                     placeholder={`Please input ${label}s`}
                     id={name}
                     value={value}
+                    rows={row}
                     onChange={onChange}
                 />
-                <InputGroupAddon>{icon}</InputGroupAddon>
-            </InputGroup>
+            )}
             {/* <Input
                 id={name}
                 name={name}

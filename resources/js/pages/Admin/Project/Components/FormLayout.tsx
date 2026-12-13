@@ -39,7 +39,10 @@ export default function FormLayout({
                 )}
                 <div className="flex flex-wrap justify-end gap-2 text-[9px]">
                     {data?.features.map((value, index) => (
-                        <div className="flex items-center justify-between gap-2 rounded border-2 border-blue-500/20 bg-blue-500/10 p-1 px-2 font-semibold">
+                        <div
+                            className="flex items-center justify-between gap-2 rounded border-2 border-blue-500/20 bg-blue-500/10 p-1 px-2 font-semibold"
+                            key={value.id}
+                        >
                             <div>{value}</div>
                             <div className="cursor-pointer text-blue-500">
                                 x

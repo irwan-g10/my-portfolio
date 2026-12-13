@@ -10,7 +10,7 @@ export default function TechStackProjectForm({ data, setData, techStack }) {
         'RESTful API Integration',
         'Git & Version Control',
     ];
-    console.log(techStack);
+    // console.log(techStack);
     return (
         <Card title="Tech Stack">
             <CardContent>
@@ -19,28 +19,20 @@ export default function TechStackProjectForm({ data, setData, techStack }) {
                         Tech Stack
                     </Label>
                     <RadioGroup className="flex flex-wrap">
-                        <div className="flex items-center gap-3">
-                            <RadioGroupItem
-                                value="tech-one"
-                                id="tech-one"
-                            />
-                            <Label htmlFor="tech-one">Option One</Label>
-                        </div>
-
-                        <div className="flex items-center gap-3">
-                            <RadioGroupItem
-                                value="tech-two"
-                                id="tech-two"
-                            />
-                            <Label htmlFor="tech-two">Option Two</Label>
-                        </div>
-                        <div className="flex items-center gap-3">
-                            <RadioGroupItem
-                                value="tech-three"
-                                id="tech-three"
-                            />
-                            <Label htmlFor="tech-three">Option three</Label>
-                        </div>
+                        {techStack.map((item) => (
+                            <div
+                                className="flex items-center gap-3"
+                                key={item.id}
+                            >
+                                <RadioGroupItem
+                                    value={item.id}
+                                    id={item.id}
+                                />
+                                <Label htmlFor={item.id}>
+                                    {item.tech_stack_name}
+                                </Label>
+                            </div>
+                        ))}
                     </RadioGroup>
                 </div>
                 {/* {techStack.map((tech, index) => (

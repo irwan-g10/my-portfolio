@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('projects', function (Blueprint $table) {
             $table->id();
-            $table->string('title')->require();
+            $table->string('title');
             $table->string('label')->nullable();
             $table->boolean('is_featured')->default(false);
             $table->string('role')->nullable();
@@ -22,12 +22,22 @@ return new class extends Migration
             $table->string('demo_url')->nullable();
             $table->string('github_url')->nullable();
             $table->text('description')->nullable();
-            $table->string('status')->nullable();
-            $table->string('tech_stack')->nullable();
-            $table->string('skills')->nullable();
+
+
+            $table->string('status_project_id')
+                ->nullable()
+                ->constrained('status_projects')
+                ->nullOnDelete();
+
+            $table->string('tech_stack_id')
+                ->nullable()
+                ->constained('tech_stacks')
+                ->nullOnDelete();
+
+            // $table->json('skills')->nullable();
             $table->json('features')->nullable();
             $table->string('thumbnail')->nullable();
-            $table->string('galleries')->nullable();
+            $table->json('galleries')->nullable();
 
             $table->timestamps();
         });
