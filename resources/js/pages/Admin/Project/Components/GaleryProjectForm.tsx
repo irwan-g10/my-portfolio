@@ -9,7 +9,7 @@ export default function GaleryProjectForm({ data, setData }) {
         const files = Array.from(e.target.files);
 
         if (files.length > 0) {
-            setData('galery', [...data.galery, ...files]);
+            setData('galleries', [...data.galleries, ...files]);
 
             const newPreviews = files.map((file) => URL.createObjectURL(file));
             setPreviews((prev) => [...prev, ...newPreviews]);

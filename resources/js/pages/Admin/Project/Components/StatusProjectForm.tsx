@@ -13,8 +13,10 @@ export default function StatusProjectForm({ data, setData, statusProject }) {
                     </Label>
                     <RadioGroup
                         className="flex flex-wrap"
-                        value={data.status ?? ''}
-                        onValueChange={(value) => setData('status', value)}
+                        value={data.status_project_id ?? ''}
+                        onValueChange={(value) =>
+                            setData('status_project_id', value)
+                        }
                     >
                         {statusProject.map((item) => (
                             <div

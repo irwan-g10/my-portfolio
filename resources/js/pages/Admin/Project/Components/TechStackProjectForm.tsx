@@ -20,8 +20,10 @@ export default function TechStackProjectForm({ data, setData, techStack }) {
                     </Label>
                     <RadioGroup
                         className="flex flex-wrap"
-                        value={data.tech_stack ?? ''}
-                        onValueChange={(value) => setData('tech_stack', value)}
+                        value={data.tech_stack_id ?? ''}
+                        onValueChange={(value) =>
+                            setData('tech_stack_id', value)
+                        }
                     >
                         {techStack.map((item) => (
                             <div

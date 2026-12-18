@@ -21,12 +21,12 @@ export default function Create({ skills, statusProject, techStack }) {
         is_featured: false,
         demo_url: '',
         github_url: '',
-        status: '',
-        tech_stack: '',
+        status_project_id: '',
+        tech_stack_id: '',
         features: [] as string[],
         skills: [] as string[],
         thumbnail: '',
-        galery: [] as string[],
+        galleries: [] as string[],
     });
 
     const handleSubmit = (e) => {

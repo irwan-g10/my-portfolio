@@ -8,10 +8,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Project extends Model
 {
-    protected $fillable = ['title', 'role', 'created_date', 'contributor', 'label', 'demo_url', 'github_url', 'description', 'status', 'tech_stack', 'features', 'thumbnail'];
+    protected $fillable = ['title', 'role', 'created_date', 'contributor', 'label', 'demo_url', 'github_url', 'description', 'status_project_id', 'tech_stack_id', 'features', 'thumbnail', 'galleries'];
 
     protected $casts = [
         'features' => 'array',
+        'galleries' => 'array',
         'created_date' => 'date'
     ];
 
@@ -19,10 +20,6 @@ class Project extends Model
 
     public function skills(): BelongsToMany
     {
-        return $this->belongsToMany(Skill::class, 'project_skill');
-    }
-    public function galeries()
-    {
-        return $this->HasMany(ProjectGalery::class);
+        return $this->belongsToMany(Skill::class, 'project_skills');
     }
 }

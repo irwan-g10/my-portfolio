@@ -61,7 +61,7 @@ class TechStackController extends Controller
                 'tech_stack_name' => $validate['tech_stack_name'],
                 'job_desc' => $validate['job_desc'],
                 'description' => $validate['description'],
-                'icon_id' => $icon->id,
+                'icon_id' => $iconId,
             ]);
         });
 
