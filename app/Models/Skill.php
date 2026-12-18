@@ -17,7 +17,7 @@ class Skill extends Model
 
     public function projects(): BelongsToMany
     {
-        return $this->belongsToMany(Project::class, 'project_skills');
+        return $this->belongsToMany(Project::class, 'project_skills')->withTimestamps();
     }
     public function icon(): BelongsTo
     {
